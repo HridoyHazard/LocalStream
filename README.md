@@ -11,6 +11,7 @@ A Netflix-style personal cinema for an ISP-hosted h5ai media server. LocalStream
 - Resume playback, seek, speed, picture-in-picture, subtitles, audio tracks, keyboard shortcuts, next-episode autoplay, watchlist and watch history.
 - Embedded (in-file) subtitle support: text tracks are extracted to WebVTT on demand and cached; bitmap tracks are detected and redirected to VLC.
 - Optional TMDB artwork/metadata when an API key is configured; local folder artwork otherwise.
+- Multi-server libraries: the primary server is indexed in SQLite, while extra ISP servers are shallow-crawled into cached "live" catalogs and streamed on demand.
 - Responsive layout with a mobile bottom nav, glass sheets, mega menu, progress-ring back-to-top and reduced-motion support.
 
 ## Requirements
@@ -56,7 +57,13 @@ npm run start
 | `FFMPEG_PATH` | bundled | Override the ffmpeg binary used for subtitle extraction |
 | `FFPROBE_PATH` | bundled | Override the ffprobe binary used to inspect tracks |
 | `SUBTITLE_CACHE_DIR` | `data/subtitles` | Where extracted WebVTT tracks are cached |
+| `EXTRA_MEDIA_SERVERS` | `14=…,12=…,10=…` | Extra servers as `id=url` pairs; empty disables them |
+| `ENABLE_EXTRA_SERVERS` | `true` | Set `false` to ignore all extra servers |
+| `REACHABILITY_TIMEOUT_MS` | `2500` | Probe timeout before a server is reported offline |
+| `REACHABILITY_DISABLED` | `false` | Skip the probe and always attempt the real request |
 | `NEXT_PUBLIC_APP_NAME` | `LocalStream` | Display name |
+
+Runtime state under `data/` (the SQLite index, `live-catalog/`, `subtitles/` and `probe.json`) is regenerated and not tracked by git.
 
 ## Scripts
 

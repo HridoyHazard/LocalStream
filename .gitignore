@@ -42,3 +42,10 @@ data/subtitles/
 
 # Shallow-crawled catalogs for the extra ISP servers (regenerated on demand)
 data/live-catalog/
+
+# Runtime state (rebuilt by a scan; never commit)
+data/*.db
+data/*.db-shm
+data/*.db-wal
+data/.scan.lock
+data/probe.json
