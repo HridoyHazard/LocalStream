@@ -78,7 +78,7 @@ export default function MobileNav() {
         aria-label="Mobile bottom navigation"
         className="fixed inset-x-0 bottom-[calc(env(safe-area-inset-bottom,0px)+12px)] z-40 mx-auto w-[calc(100%-2rem)] max-w-sm md:hidden"
       >
-        <div className="flex items-center justify-around rounded-full border border-white/15 bg-[#141417]/80 p-1.5 shadow-nav ring-1 ring-black/40 backdrop-blur-2xl backdrop-saturate-150">
+        <div className="flex items-center justify-around rounded-sm border border-fg/15 bg-surface/80 p-1.5  ring-1 ring-black/40  ">
           <BottomTab href="/" label="Home" icon={Home} active={isActive('/')} />
           <BottomTab href="/movies" label="Movies" icon={Film} active={isActive('/movies')} />
           <BottomTab href="/series" label="Series" icon={Tv} active={isActive('/series')} />
@@ -87,8 +87,8 @@ export default function MobileNav() {
             type="button"
             onClick={() => setSheetOpen(true)}
             className={cn(
-              'relative flex flex-col items-center justify-center rounded-full px-3.5 py-1.5 transition-all duration-200 active:scale-90',
-              sheetOpen || otherActive ? 'bg-white/[0.12] text-white shadow-sm' : 'text-neutral-400 hover:text-white',
+              'relative flex flex-col items-center justify-center rounded-sm px-3.5 py-1.5 transition-all duration-200 active:scale-90',
+              sheetOpen || otherActive ? 'bg-fg/[0.12] text-fg ' : 'text-muted hover:text-fg',
             )}
             aria-expanded={sheetOpen}
             aria-label="Open all categories"
@@ -96,19 +96,19 @@ export default function MobileNav() {
             <LayoutGrid
               className={cn(
                 'h-[18px] w-[18px] transition-transform',
-                (sheetOpen || otherActive) && 'scale-110 text-[#e50914]',
+                (sheetOpen || otherActive) && 'scale-110 text-accent',
               )}
             />
             <span
               className={cn(
                 'mt-0.5 text-[10px] font-medium tracking-tight',
-                (sheetOpen || otherActive) && 'font-bold text-white',
+                (sheetOpen || otherActive) && 'font-bold text-fg',
               )}
             >
               Categories
             </span>
             {sheetOpen || otherActive ? (
-              <span className="absolute bottom-1 h-1 w-1 rounded-full bg-[#e50914] shadow-[0_0_6px_#e50914]" />
+              <span className="absolute bottom-1 h-1 w-1 rounded-full bg-accent " />
             ) : null}
           </button>
         </div>
@@ -119,24 +119,24 @@ export default function MobileNav() {
           <button
             type="button"
             onClick={() => setSheetOpen(false)}
-            className="fixed inset-0 touch-none bg-black/80 backdrop-blur-sm"
+            className="fixed inset-0 touch-none bg-black/80 "
             aria-label="Close categories"
           />
-          <div className="animate-sheet relative z-10 flex max-h-[85vh] flex-col rounded-t-[32px] border-t border-white/15 bg-[#141417]/95 shadow-2xl backdrop-blur-2xl">
-            <div className="shrink-0 border-b border-white/10 p-4 pb-2">
-              <div className="mx-auto mb-3 h-1.5 w-12 rounded-full bg-white/20" />
+          <div className="animate-sheet relative z-10 flex max-h-[85vh] flex-col rounded-t-xl border-t border-fg/15 bg-surface/95  ">
+            <div className="shrink-0 border-b border-fg/10 p-4 pb-2">
+              <div className="mx-auto mb-3 h-1.5 w-12 rounded-full bg-fg/20" />
               <div className="flex items-center justify-between">
                 <div>
-                  <h3 className="flex items-center gap-2 text-base font-bold text-white">
-                    <LayoutGrid className="h-4 w-4 text-[#e50914]" />
+                  <h3 className="flex items-center gap-2 text-base font-bold text-fg">
+                    <LayoutGrid className="h-4 w-4 text-accent" />
                     Browse all categories
                   </h3>
-                  <p className="mt-0.5 text-xs text-neutral-400">LocalStream media library</p>
+                  <p className="mt-0.5 text-xs text-muted">LocalStream media library</p>
                 </div>
                 <button
                   type="button"
                   onClick={() => setSheetOpen(false)}
-                  className="rounded-full bg-white/5 p-2 text-neutral-300 transition hover:bg-white/10 hover:text-white"
+                  className="flex h-11 w-11 items-center justify-center rounded-sm bg-fg/5 text-fg/85 transition hover:bg-fg/10 hover:text-fg"
                   aria-label="Close categories sheet"
                 >
                   <X className="h-5 w-5" />
@@ -147,8 +147,8 @@ export default function MobileNav() {
             <div className="space-y-6 overflow-y-auto overscroll-contain p-4 pb-10">
               {groups.map((group) => (
                 <div key={group.name} className="space-y-2.5">
-                  <h4 className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#e50914]">
-                    <span className="h-3 w-1 rounded-sm bg-[#e50914]" />
+                  <h4 className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-accent">
+                    <span className="h-3 w-1 rounded-sm bg-accent" />
                     {group.name}
                   </h4>
 
@@ -164,15 +164,15 @@ export default function MobileNav() {
                           className={cn(
                             'flex items-center justify-between rounded-2xl border p-3 text-left transition active:scale-[0.98]',
                             active
-                              ? 'border-[#e50914] bg-[#e50914] text-white shadow-lg shadow-red-950/50'
-                              : 'border-white/5 bg-[#1f1f23] text-neutral-200 hover:bg-[#25252b]',
+                              ? 'border-accent bg-accent text-fg  '
+                              : 'border-fg/5 bg-surface-3 text-fg/85 hover:bg-surface-3',
                           )}
                         >
                           <span className="flex min-w-0 items-center gap-3">
                             <span
                               className={cn(
                                 'flex h-8 w-8 shrink-0 items-center justify-center rounded-xl',
-                                active ? 'bg-white/20 text-white' : 'bg-white/5 text-red-500',
+                                active ? 'bg-fg/20 text-fg' : 'bg-fg/5 text-accent-500',
                               )}
                             >
                               <Icon className="h-4 w-4" />
@@ -182,14 +182,14 @@ export default function MobileNav() {
                               <span
                                 className={cn(
                                   'mt-0.5 block truncate font-mono text-[10px]',
-                                  active ? 'text-white/80' : 'text-neutral-400',
+                                  active ? 'text-fg/80' : 'text-muted',
                                 )}
                               >
                                 {item.hint ? `${item.hint} titles` : 'Local library'}
                               </span>
                             </span>
                           </span>
-                          <ChevronRight className={cn('h-4 w-4 shrink-0', active ? 'text-white' : 'text-neutral-500')} />
+                          <ChevronRight className={cn('h-4 w-4 shrink-0', active ? 'text-fg' : 'text-fg/55')} />
                         </Link>
                       );
                     })}
@@ -197,17 +197,17 @@ export default function MobileNav() {
                 </div>
               ))}
 
-              <div className="flex items-center justify-between rounded-2xl border border-white/10 bg-black/25 p-3">
-                <span className="flex items-center gap-2 text-[11px] text-neutral-400">
+              <div className="flex items-center justify-between rounded-2xl border border-fg/10 bg-black/25 p-3">
+                <span className="flex items-center gap-2 text-[11px] text-muted">
                   <span className={cn('h-2 w-2 rounded-full', online ? 'bg-emerald-400' : 'bg-amber-400')} />
                   {statusPending ? 'Connecting…' : online ? 'Server online' : 'Media server offline'}
-                  {stats?.titles ? <span className="text-neutral-500">· {stats.titles.toLocaleString()} titles</span> : null}
+                  {stats?.titles ? <span className="text-fg/55">· {stats.titles.toLocaleString()} titles</span> : null}
                 </span>
                 <button
                   type="button"
                   onClick={() => void scanLibrary()}
                   disabled={scanning}
-                  className="inline-flex items-center gap-1.5 rounded-lg bg-white/5 px-2.5 py-1.5 text-[11px] font-semibold text-neutral-300 transition hover:bg-white/10 hover:text-white disabled:opacity-50"
+                  className="inline-flex items-center gap-1.5 rounded-lg bg-fg/5 px-2.5 py-1.5 text-[11px] font-semibold text-fg/85 transition hover:bg-fg/10 hover:text-fg disabled:opacity-50"
                 >
                   {scanning ? <Loader2 className="h-3 w-3 animate-spin" /> : <RefreshCw className="h-3 w-3" />}
                   {scanning ? 'Scanning' : 'Scan'}
@@ -215,13 +215,13 @@ export default function MobileNav() {
               </div>
 
               {notice ? (
-                <p className="rounded-lg border border-white/10 bg-black/30 px-3 py-2 text-[11px] text-neutral-400">{notice}</p>
+                <p className="rounded-lg border border-fg/10 bg-black/30 px-3 py-2 text-[11px] text-muted">{notice}</p>
               ) : null}
 
               <Link
                 href="/search"
                 onClick={() => setSheetOpen(false)}
-                className="flex items-center justify-center gap-2 rounded-xl border border-white/10 bg-white/5 px-3 py-2.5 text-xs font-semibold text-neutral-300 transition hover:bg-white/10 hover:text-white"
+                className="flex items-center justify-center gap-2 rounded-xl border border-fg/10 bg-fg/5 px-3 py-2.5 text-xs font-semibold text-fg/85 transition hover:bg-fg/10 hover:text-fg"
               >
                 <Search className="h-3.5 w-3.5" />
                 Search the whole library
@@ -249,16 +249,16 @@ function BottomTab({
     <Link
       href={href}
       className={cn(
-        'relative flex flex-col items-center justify-center rounded-full px-3.5 py-1.5 transition-all duration-200 active:scale-90',
-        active ? 'bg-white/[0.12] text-white shadow-sm' : 'text-neutral-400 hover:text-white',
+        'relative flex flex-col items-center justify-center rounded-sm px-3.5 py-1.5 transition-all duration-200 active:scale-90',
+        active ? 'bg-fg/[0.12] text-fg ' : 'text-muted hover:text-fg',
       )}
     >
-      <Icon className={cn('h-[18px] w-[18px] transition-transform', active && 'scale-110 text-[#e50914]')} />
-      <span className={cn('mt-0.5 text-[10px] font-medium tracking-tight', active && 'font-bold text-white')}>
+      <Icon className={cn('h-[18px] w-[18px] transition-transform', active && 'scale-110 text-accent')} />
+      <span className={cn('mt-0.5 text-[10px] font-medium tracking-tight', active && 'font-bold text-fg')}>
         {label}
       </span>
       {active ? (
-        <span className="absolute bottom-1 h-1 w-1 rounded-full bg-[#e50914] shadow-[0_0_6px_#e50914]" />
+        <span className="absolute bottom-1 h-1 w-1 rounded-full bg-accent " />
       ) : null}
     </Link>
   );

@@ -18,16 +18,16 @@ export default function Logo({ href = '/', className, compact = false, showTagli
       <span className={cn('flex flex-col', compact && 'gap-0.5')}>
         <span
           className={cn(
-            'font-display font-normal leading-none tracking-[0.05em] text-white',
+            'font-display font-normal leading-none tracking-[0.05em] text-fg',
             compact ? 'text-[1.55rem] sm:text-[1.85rem]' : 'text-[2rem] sm:text-[2.3rem]',
           )}
         >
-          LOCAL<span className="text-[#e50914]">STREAM</span>
+          LOCAL<span className="text-accent">STREAM</span>
         </span>
-        {showTagline && <span className="text-[0.7rem] font-semibold text-white/40">Your own cinema</span>}
+        {showTagline && <span className="text-[0.7rem] font-semibold text-fg/55">Your own cinema</span>}
       </span>
       {!compact && (
-        <span className="hidden rounded border border-white/15 px-1.5 py-0.5 text-[0.62rem] font-bold text-white/50 xl:inline-block">
+        <span className="hidden rounded border border-fg/15 px-1.5 py-0.5 text-[0.62rem] font-bold text-fg/60 xl:inline-block">
           On your network
         </span>
       )}

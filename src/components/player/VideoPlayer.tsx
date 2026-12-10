@@ -50,7 +50,6 @@ import {
   vlcUrl,
   watchHref,
 } from '@/lib/media-links';
-import { getPosterPalette, paletteStyle } from '@/lib/design/palette';
 import { getProgress, removeProgress, saveProgress, type ProgressRecord } from '@/lib/watch-progress';
 import { tryOpenInVlc } from '@/lib/vlc-companion';
 import { cn, formatTime } from '@/lib/utils';
@@ -220,10 +219,6 @@ export default function VideoPlayer({ titleId, episodeId, restart = false }: Vid
   const availableSubtitleCount = subtitles.length + embeddedTracks.length + localSubs.length;
   const displayTitle = title?.title ?? 'LocalStream';
   const episodeLabel = activeEpisode ? episodeCode(activeEpisode.season, activeEpisode.episode) : null;
-  const palette = useMemo(
-    () => getPosterPalette(`${displayTitle}-${title?.year ?? ''}`),
-    [displayTitle, title?.year],
-  );
   const ready = Boolean(title) && initialRecord !== undefined;
 
   const resumeTime = useMemo(() => {
@@ -874,10 +869,10 @@ export default function VideoPlayer({ titleId, episodeId, restart = false }: Vid
 
   if (loadingTitle && !title) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-[#050506]">
+      <div className="flex min-h-screen items-center justify-center bg-bg">
         <div className="flex flex-col items-center gap-4">
           <LoaderCircle className="h-7 w-7 animate-spin text-accent-400" />
-          <p className="text-[0.66rem] font-bold uppercase tracking-[0.24em] text-white/30">Opening the stream</p>
+          <p className="text-[0.66rem] font-bold uppercase tracking-[0.24em] text-fg/55">Opening the stream</p>
         </div>
       </div>
     );
@@ -885,12 +880,12 @@ export default function VideoPlayer({ titleId, episodeId, restart = false }: Vid
 
   if (loadError || !title) {
     return (
-      <div className="flex min-h-screen flex-col items-center justify-center bg-[#050506] px-6 text-center">
+      <div className="flex min-h-screen flex-col items-center justify-center bg-bg px-6 text-center">
         <div className="flex h-14 w-14 items-center justify-center rounded-2xl border border-accent/20 bg-accent/10 text-accent-300">
           <TriangleAlert className="h-6 w-6" />
         </div>
-        <h1 className="mt-5 text-xl font-bold tracking-tight text-white">This title could not be opened</h1>
-        <p className="mt-2 max-w-md text-[0.8rem] leading-relaxed text-white/40">
+        <h1 className="mt-5 text-xl font-bold tracking-tight text-fg">This title could not be opened</h1>
+        <p className="mt-2 max-w-md text-[0.8rem] leading-relaxed text-fg/55">
           {loadError
             ? `LocalStream could not load this title (${loadError}). The library may still be scanning, or the title was removed.`
             : 'This title is not in the library index. Return to the collection and choose another title.'}
@@ -910,7 +905,7 @@ export default function VideoPlayer({ titleId, episodeId, restart = false }: Vid
 
   if (!ready) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-[#050506]">
+      <div className="flex min-h-screen items-center justify-center bg-bg">
         <LoaderCircle className="h-7 w-7 animate-spin text-accent-400" />
       </div>
     );
@@ -919,14 +914,14 @@ export default function VideoPlayer({ titleId, episodeId, restart = false }: Vid
   if (!sourcePath || title.availability === 'offline') {
     const offline = title.availability === 'offline';
     return (
-      <div className="flex min-h-screen flex-col items-center justify-center bg-[#050506] px-6 text-center">
+      <div className="flex min-h-screen flex-col items-center justify-center bg-bg px-6 text-center">
         <div className="flex h-14 w-14 items-center justify-center rounded-2xl border border-amber-400/20 bg-amber-400/10 text-amber-300">
           <TriangleAlert className="h-6 w-6" />
         </div>
-        <h1 className="mt-5 text-xl font-bold tracking-tight text-white">
+        <h1 className="mt-5 text-xl font-bold tracking-tight text-fg">
           {offline ? 'The media server is offline' : 'This file is unavailable'}
         </h1>
-        <p className="mt-2 max-w-md text-[0.8rem] leading-relaxed text-white/40">
+        <p className="mt-2 max-w-md text-[0.8rem] leading-relaxed text-fg/55">
           {offline
             ? `"${title.title}" is in your catalogue, but the server that stores it is not reachable right now. Reconnect to the ISP network and reload the page to start streaming.`
             : 'LocalStream could not resolve a playable file for this title. It may have moved, or the server may still be listing the folder.'}
@@ -954,17 +949,13 @@ export default function VideoPlayer({ titleId, episodeId, restart = false }: Vid
   const backHref = detailsHref(title);
 
   return (
-    <div className="relative flex min-h-screen flex-col bg-[#050506]" style={paletteStyle(palette)}>
-      <div className="pointer-events-none absolute inset-x-0 top-0 h-[45vh] opacity-25">
-        <div className="absolute -top-44 left-1/2 h-[32rem] w-[58rem] -translate-x-1/2 rounded-full bg-[radial-gradient(circle,var(--p-glow),transparent_66%)] blur-[110px]" />
-      </div>
-
-      <header className="relative z-30 border-b border-white/[0.055] bg-black/35 backdrop-blur-xl">
+    <div className="relative flex min-h-screen flex-col bg-bg">
+      <header className="relative z-30 border-b border-fg/[0.055] bg-black/35 ">
         <div className="mx-auto flex h-16 w-full max-w-[1600px] items-center justify-between gap-3 px-3 sm:px-6">
           <div className="flex min-w-0 items-center gap-2.5 sm:gap-3">
             <Link
               href={backHref}
-              className="group flex h-9 shrink-0 items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.045] pl-2.5 pr-3 text-[0.68rem] font-semibold text-white/60 transition-colors hover:border-white/20 hover:bg-white/[0.08] hover:text-white"
+              className="group flex h-9 shrink-0 items-center gap-1.5 rounded-sm border border-fg/10 bg-fg/[0.045] pl-2.5 pr-3 text-[0.68rem] font-semibold text-fg/60 transition-colors hover:border-fg/20 hover:bg-fg/[0.08] hover:text-fg"
               aria-label="Back to title details"
             >
               <ArrowLeft className="h-3.5 w-3.5 transition-transform group-hover:-translate-x-0.5" />
@@ -972,15 +963,15 @@ export default function VideoPlayer({ titleId, episodeId, restart = false }: Vid
             </Link>
 
             <Logo compact className="hidden md:flex" />
-            <span className="hidden h-5 w-px bg-white/10 md:block" />
+            <span className="hidden h-5 w-px bg-fg/10 md:block" />
 
             <div className="min-w-0">
-              <p className="truncate text-[0.78rem] font-semibold text-white/80">{title.title}</p>
-              <p className="mt-0.5 flex items-center gap-1.5 text-[0.56rem] font-semibold uppercase tracking-[0.16em] text-white/25">
+              <p className="truncate text-[0.78rem] font-semibold text-fg/80">{title.title}</p>
+              <p className="mt-0.5 flex items-center gap-1.5 text-[0.56rem] font-semibold uppercase tracking-[0.16em] text-fg/55">
                 {isSeries && activeEpisode ? (
                   <>
                     <span className="text-accent-300/80">{episodeLabel}</span>
-                    <span className="h-1 w-1 rounded-full bg-white/20" />
+                    <span className="h-1 w-1 rounded-full bg-fg/20" />
                     <span className="truncate">{activeEpisode.name || `Episode ${activeEpisode.episode}`}</span>
                   </>
                 ) : (
@@ -999,18 +990,18 @@ export default function VideoPlayer({ titleId, episodeId, restart = false }: Vid
                 <button
                   type="button"
                   onClick={() => setEpisodeMenuOpen((value) => !value)}
-                  className="inline-flex h-9 max-w-[15rem] items-center gap-1.5 rounded-full border border-white/[0.09] bg-white/[0.045] px-3 text-[0.66rem] font-semibold text-white/55 transition-colors hover:bg-white/[0.08] hover:text-white"
+                  className="inline-flex h-9 max-w-[15rem] items-center gap-1.5 rounded-sm border border-fg/[0.09] bg-fg/[0.045] px-3 text-[0.66rem] font-semibold text-fg/55 transition-colors hover:bg-fg/[0.08] hover:text-fg"
                   aria-expanded={episodeMenuOpen}
                   aria-haspopup="listbox"
                 >
                   <ListVideo className="h-3.5 w-3.5 text-accent-300/80" />
                   <span className="truncate">{episodeLabel}</span>
-                  <ChevronDown className="h-3 w-3 text-white/30" />
+                  <ChevronDown className="h-3 w-3 text-fg/55" />
                 </button>
 
                 {episodeMenuOpen && (
                   <div className="menu-panel absolute right-0 top-full z-40 mt-2 max-h-[60vh] w-80 overflow-y-auto p-2">
-                    <p className="px-2 pb-2 pt-1 text-[0.55rem] font-bold uppercase tracking-[0.18em] text-white/25">
+                    <p className="px-2 pb-2 pt-1 text-[0.55rem] font-bold uppercase tracking-[0.18em] text-fg/55">
                       Episodes
                     </p>
                     {sortedEpisodes.map((episode) => {
@@ -1025,10 +1016,10 @@ export default function VideoPlayer({ titleId, episodeId, restart = false }: Vid
                           }}
                           className={cn(
                             'flex w-full items-center gap-3 rounded-xl px-2.5 py-2 text-left transition-colors',
-                            active ? 'bg-accent/[0.1] text-white' : 'text-white/55 hover:bg-white/[0.05] hover:text-white',
+                            active ? 'bg-accent/[0.1] text-fg' : 'text-fg/55 hover:bg-fg/[0.05] hover:text-fg',
                           )}
                         >
-                          <span className="text-[0.62rem] font-bold tabular-nums text-white/30">
+                          <span className="text-[0.62rem] font-bold tabular-nums text-fg/55">
                             {episodeCode(episode.season, episode.episode)}
                           </span>
                           <span className="min-w-0 flex-1 truncate text-[0.72rem] font-semibold">
@@ -1042,7 +1033,7 @@ export default function VideoPlayer({ titleId, episodeId, restart = false }: Vid
                 )}
               </div>
             ) : (
-              <span className="hidden items-center gap-1.5 rounded-full border border-white/[0.07] bg-white/[0.03] px-2.5 py-1.5 text-[0.56rem] font-bold uppercase tracking-[0.14em] text-white/30 md:inline-flex">
+              <span className="hidden items-center gap-1.5 rounded-sm border border-fg/[0.07] bg-fg/[0.03] px-2.5 py-1.5 text-[0.56rem] font-bold uppercase tracking-[0.14em] text-fg/55 md:inline-flex">
                 <span className="h-1 w-1 rounded-full bg-emerald-400" />
                 Local stream
               </span>
@@ -1051,7 +1042,7 @@ export default function VideoPlayer({ titleId, episodeId, restart = false }: Vid
             <button
               type="button"
               onClick={() => setShortcutsOpen((value) => !value)}
-              className="flex h-9 w-9 items-center justify-center rounded-full border border-white/10 bg-white/[0.045] text-white/50 transition-colors hover:bg-white/[0.08] hover:text-white"
+              className="flex h-9 w-9 items-center justify-center rounded-sm border border-fg/10 bg-fg/[0.045] text-fg/60 transition-colors hover:bg-fg/[0.08] hover:text-fg"
               aria-label="Keyboard shortcuts"
               aria-expanded={shortcutsOpen}
             >
@@ -1061,7 +1052,7 @@ export default function VideoPlayer({ titleId, episodeId, restart = false }: Vid
             <button
               type="button"
               onClick={() => void toggleFullscreen()}
-              className="flex h-9 w-9 items-center justify-center rounded-full border border-white/10 bg-white/[0.045] text-white/50 transition-colors hover:bg-white/[0.08] hover:text-white"
+              className="flex h-9 w-9 items-center justify-center rounded-sm border border-fg/10 bg-fg/[0.045] text-fg/60 transition-colors hover:bg-fg/[0.08] hover:text-fg"
               aria-label={isFullscreen ? 'Exit fullscreen' : 'Enter fullscreen'}
             >
               {isFullscreen ? <Minimize className="h-4 w-4" /> : <Maximize className="h-4 w-4" />}
@@ -1074,18 +1065,18 @@ export default function VideoPlayer({ titleId, episodeId, restart = false }: Vid
         <div className="fixed inset-0 z-[60]" role="dialog" aria-modal="true" aria-label="Keyboard shortcuts">
           <button
             type="button"
-            className="absolute inset-0 h-full w-full cursor-default bg-black/70 backdrop-blur-sm"
+            className="absolute inset-0 h-full w-full cursor-default bg-black/70 "
             onClick={() => setShortcutsOpen(false)}
             aria-label="Close shortcuts"
             tabIndex={-1}
           />
           <div className="menu-panel relative mx-auto mt-[12vh] w-[min(92vw,30rem)] p-5">
             <div className="mb-3 flex items-center justify-between">
-              <p className="text-[0.6rem] font-bold uppercase tracking-[0.2em] text-white/35">Player shortcuts</p>
+              <p className="text-[0.6rem] font-bold uppercase tracking-[0.2em] text-fg/55">Player shortcuts</p>
               <button
                 type="button"
                 onClick={() => setShortcutsOpen(false)}
-                className="flex h-7 w-7 items-center justify-center rounded-full text-white/35 transition-colors hover:bg-white/[0.08] hover:text-white"
+                className="flex h-7 w-7 items-center justify-center rounded-sm text-fg/55 transition-colors hover:bg-fg/[0.08] hover:text-fg"
                 aria-label="Close shortcuts"
               >
                 <X className="h-3.5 w-3.5" />
@@ -1094,8 +1085,8 @@ export default function VideoPlayer({ titleId, episodeId, restart = false }: Vid
             <ul className="grid gap-1 sm:grid-cols-2">
               {shortcuts.map((shortcut) => (
                 <li key={shortcut.keys} className="flex items-center justify-between gap-2 rounded-lg px-2 py-1.5">
-                  <span className="text-[0.68rem] text-white/45">{shortcut.label}</span>
-                  <kbd className="shrink-0 rounded border border-white/10 bg-white/[0.045] px-1.5 py-0.5 text-[0.56rem] font-semibold text-white/40">
+                  <span className="text-[0.68rem] text-fg/55">{shortcut.label}</span>
+                  <kbd className="shrink-0 rounded border border-fg/10 bg-fg/[0.045] px-1.5 py-0.5 text-[0.56rem] font-semibold text-fg/55">
                     {shortcut.keys}
                   </kbd>
                 </li>
@@ -1108,7 +1099,7 @@ export default function VideoPlayer({ titleId, episodeId, restart = false }: Vid
       <div className="relative z-10 mx-auto w-full max-w-[1600px] flex-1 px-0 pb-10 sm:px-6">
         <div
           ref={shellRef}
-          className="group/shell relative aspect-video w-full overflow-hidden border-y border-white/[0.07] bg-black shadow-[0_50px_140px_-40px_rgba(0,0,0,0.95)] sm:mt-4 sm:max-h-[calc(100svh-11rem)] sm:rounded-[18px] sm:border sm:border-white/[0.09]"
+          className="group/shell relative aspect-video w-full overflow-hidden border-y border-fg/[0.07] bg-black  sm:mt-4 sm:max-h-[calc(100svh-11rem)] sm:rounded-lg sm:border sm:border-fg/[0.09]"
           onMouseMove={revealControls}
           onTouchStart={revealControls}
         >
@@ -1237,8 +1228,8 @@ export default function VideoPlayer({ titleId, episodeId, restart = false }: Vid
           ) : (
             <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 px-6 text-center">
               <TriangleAlert className="h-8 w-8 text-accent-300/70" />
-              <p className="text-sm font-semibold text-white/80">No playable file for this title</p>
-              <p className="max-w-sm text-[0.72rem] leading-relaxed text-white/35">
+              <p className="text-sm font-semibold text-fg/80">No playable file for this title</p>
+              <p className="max-w-sm text-[0.72rem] leading-relaxed text-fg/55">
                 The library index has no video file for this entry. Run a scan, or open the title details to check the
                 source folder.
               </p>
@@ -1254,19 +1245,19 @@ export default function VideoPlayer({ titleId, episodeId, restart = false }: Vid
           {streamLoading && !error && sourcePath ? (
             <div className="absolute inset-0 z-20 flex flex-col items-center justify-center bg-black/80">
               <div className="relative flex h-16 w-16 items-center justify-center">
-                <span className="absolute inset-0 animate-spin rounded-full border-2 border-white/10 border-t-accent" />
-                <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-white/[0.06]">
-                  <Play className="h-4 w-4 translate-x-[1px] fill-white/70 text-white/70" />
+                <span className="absolute inset-0 animate-spin rounded-sm border-2 border-fg/10 border-t-accent" />
+                <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-fg/[0.06]">
+                  <Play className="h-4 w-4 translate-x-[1px] fill-fg/70 text-fg/70" />
                 </span>
               </div>
-              <p className="mt-5 text-[0.66rem] font-bold uppercase tracking-[0.22em] text-white/35">Preparing the stream</p>
-              <p className="mt-1.5 text-[0.6rem] text-white/20">Direct from your local network · original quality</p>
+              <p className="mt-5 text-[0.66rem] font-bold uppercase tracking-[0.22em] text-fg/55">Preparing the stream</p>
+              <p className="mt-1.5 text-[0.6rem] text-fg/55">Direct from your local network · original quality</p>
             </div>
           ) : null}
 
           {buffering && !streamLoading && !error ? (
-            <div className="pointer-events-none absolute left-1/2 top-1/2 z-20 flex h-12 w-12 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-black/45 backdrop-blur-md">
-              <span className="h-6 w-6 animate-spin rounded-full border-2 border-white/20 border-t-white" />
+            <div className="pointer-events-none absolute left-1/2 top-1/2 z-20 flex h-12 w-12 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-black/45 ">
+              <span className="h-6 w-6 animate-spin rounded-sm border-2 border-fg/20 border-t-white" />
             </div>
           ) : null}
 
@@ -1274,7 +1265,7 @@ export default function VideoPlayer({ titleId, episodeId, restart = false }: Vid
             <button
               type="button"
               onClick={togglePlay}
-              className="absolute left-1/2 top-1/2 z-20 flex h-16 w-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-black/45 text-white shadow-[0_20px_60px_-10px_rgba(0,0,0,0.8)] backdrop-blur-md transition-transform duration-200 hover:scale-105 hover:bg-black/60 sm:h-20 sm:w-20"
+              className="absolute left-1/2 top-1/2 z-20 flex h-16 w-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-sm border border-fg/20 bg-black/45 text-fg   transition-transform duration-200 hover:scale-105 hover:bg-black/60 sm:h-20 sm:w-20"
               aria-label="Play"
             >
               <Play className="h-6 w-6 translate-x-[2px] fill-current sm:h-7 sm:w-7" />
@@ -1282,17 +1273,17 @@ export default function VideoPlayer({ titleId, episodeId, restart = false }: Vid
           ) : null}
 
           {menu === null && !error && (embeddedJob || subtitleNotice) ? (
-            <div className="pointer-events-none absolute bottom-24 left-3 z-30 flex max-w-[min(20rem,calc(100%-1.5rem))] items-start gap-2.5 rounded-xl border border-white/[0.12] bg-black/75 px-3 py-2.5 text-white shadow-xl backdrop-blur-xl sm:left-4">
+            <div className="pointer-events-none absolute bottom-24 left-3 z-30 flex max-w-[min(20rem,calc(100%-1.5rem))] items-start gap-2.5 rounded-xl border border-fg/[0.12] bg-black/75 px-3 py-2.5 text-fg   sm:left-4">
               {embeddedJob ? (
                 <LoaderCircle className="mt-0.5 h-3.5 w-3.5 shrink-0 animate-spin text-accent-300" />
               ) : (
                 <TriangleAlert className="mt-0.5 h-3.5 w-3.5 shrink-0 text-accent-300" />
               )}
               <div className="min-w-0">
-                <p className="text-[0.66rem] font-semibold text-white/85">
+                <p className="text-[0.66rem] font-semibold text-fg/85">
                   {embeddedJob ? 'Preparing embedded subtitles' : 'Subtitles'}
                 </p>
-                <p className="mt-0.5 text-[0.6rem] leading-relaxed text-white/45">
+                <p className="mt-0.5 text-[0.6rem] leading-relaxed text-fg/55">
                   {embeddedJob
                     ? `${
                         embeddedJob.state === 'queued'
@@ -1308,13 +1299,13 @@ export default function VideoPlayer({ titleId, episodeId, restart = false }: Vid
           ) : null}
 
           {resumedAt !== null && !error ? (
-            <div className="absolute left-3 top-3 z-30 flex max-w-[calc(100%-1.5rem)] items-center gap-3 rounded-xl border border-white/[0.12] bg-black/70 py-2 pl-3 pr-2 text-white shadow-xl backdrop-blur-xl sm:left-4 sm:top-4">
-              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-accent/15 text-accent-300">
+            <div className="absolute left-3 top-3 z-30 flex max-w-[calc(100%-1.5rem)] items-center gap-3 rounded-xl border border-fg/[0.12] bg-black/70 py-2 pl-3 pr-2 text-fg   sm:left-4 sm:top-4">
+              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-sm bg-accent/15 text-accent-300">
                 <Play className="h-3 w-3 translate-x-[1px] fill-current" />
               </span>
               <div className="min-w-0">
-                <p className="text-[0.66rem] font-semibold text-white/85">Resumed playback</p>
-                <p className="text-[0.56rem] font-medium text-white/40">From {formatTime(resumedAt)}</p>
+                <p className="text-[0.66rem] font-semibold text-fg/85">Resumed playback</p>
+                <p className="text-[0.56rem] font-medium text-fg/55">From {formatTime(resumedAt)}</p>
               </div>
               <button
                 type="button"
@@ -1322,14 +1313,14 @@ export default function VideoPlayer({ titleId, episodeId, restart = false }: Vid
                   seekTo(0);
                   setResumedAt(null);
                 }}
-                className="ml-2 shrink-0 rounded-lg border border-white/10 px-2 py-1 text-[0.56rem] font-semibold text-white/55 transition-colors hover:bg-white/[0.08] hover:text-white"
+                className="ml-2 shrink-0 rounded-lg border border-fg/10 px-2 py-1 text-[0.56rem] font-semibold text-fg/55 transition-colors hover:bg-fg/[0.08] hover:text-fg"
               >
                 Start over
               </button>
               <button
                 type="button"
                 onClick={() => setResumedAt(null)}
-                className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-white/35 transition-colors hover:bg-white/[0.08] hover:text-white"
+                className="flex h-6 w-6 shrink-0 items-center justify-center rounded-sm text-fg/55 transition-colors hover:bg-fg/[0.08] hover:text-fg"
                 aria-label="Dismiss resume notice"
               >
                 <X className="h-3 w-3" />
@@ -1338,10 +1329,10 @@ export default function VideoPlayer({ titleId, episodeId, restart = false }: Vid
           ) : null}
 
           {finished && nextCountdown === null && !error ? (
-            <div className="absolute inset-0 z-20 flex flex-col items-center justify-center bg-[#070709]/88 px-6 text-center backdrop-blur-sm">
+            <div className="absolute inset-0 z-20 flex flex-col items-center justify-center bg-bg/90 px-6 text-center ">
               <span className="badge badge-accent">Finished</span>
-              <h2 className="mt-4 text-lg font-bold tracking-tight text-white sm:text-xl">You&apos;ve reached the end</h2>
-              <p className="mt-2 max-w-sm text-[0.74rem] leading-relaxed text-white/40">
+              <h2 className="mt-4 text-lg font-bold tracking-tight text-fg sm:text-xl">You&apos;ve reached the end</h2>
+              <p className="mt-2 max-w-sm text-[0.74rem] leading-relaxed text-fg/55">
                 {isSeries && nextEpisode
                   ? `Up next is ${episodeCode(nextEpisode.season, nextEpisode.episode)} — ${nextEpisode.name || 'the next episode'}.`
                   : 'Thanks for watching. The title is marked complete in your history.'}
@@ -1367,15 +1358,15 @@ export default function VideoPlayer({ titleId, episodeId, restart = false }: Vid
 
           {finished && nextCountdown !== null && nextEpisode ? (
             <div className="absolute inset-0 z-30 flex items-end justify-center bg-gradient-to-t from-black/95 via-black/55 to-black/20 px-4 pb-10 sm:items-center sm:pb-0">
-              <div className="w-full max-w-md rounded-2xl border border-white/[0.12] bg-[#0a0a0e]/95 p-5 shadow-2xl backdrop-blur-xl">
+              <div className="w-full max-w-md rounded-2xl border border-fg/[0.12] bg-bg/95 p-5  ">
                 <p className="eyebrow">Up next</p>
-                <p className="mt-2 text-[0.62rem] font-bold uppercase tracking-[0.16em] text-white/30">
+                <p className="mt-2 text-[0.62rem] font-bold uppercase tracking-[0.16em] text-fg/55">
                   {episodeCode(nextEpisode.season, nextEpisode.episode)}
                 </p>
-                <h2 className="mt-1 truncate text-lg font-bold text-white">
+                <h2 className="mt-1 truncate text-lg font-bold text-fg">
                   {nextEpisode.name || `Episode ${nextEpisode.episode}`}
                 </h2>
-                <div className="mt-3 flex items-center gap-2 text-[0.64rem] text-white/35">
+                <div className="mt-3 flex items-center gap-2 text-[0.64rem] text-fg/55">
                   <Clock3 className="h-3 w-3" />
                   Starting in {nextCountdown}s
                 </div>
@@ -1407,12 +1398,12 @@ export default function VideoPlayer({ titleId, episodeId, restart = false }: Vid
           ) : null}
 
           {error ? (
-            <div className="absolute inset-0 z-40 flex flex-col items-center justify-center bg-[#070709]/96 px-6 text-center backdrop-blur-sm">
+            <div className="absolute inset-0 z-40 flex flex-col items-center justify-center bg-bg/95 px-6 text-center ">
               <div className="flex h-14 w-14 items-center justify-center rounded-2xl border border-accent/20 bg-accent/10 text-accent-300">
                 <TriangleAlert className="h-6 w-6" strokeWidth={1.7} />
               </div>
-              <h2 className="mt-5 text-lg font-bold tracking-tight text-white sm:text-xl">This file did not play</h2>
-              <p className="mt-2 max-w-md text-[0.76rem] leading-relaxed text-white/45">{error}</p>
+              <h2 className="mt-5 text-lg font-bold tracking-tight text-fg sm:text-xl">This file did not play</h2>
+              <p className="mt-2 max-w-md text-[0.76rem] leading-relaxed text-fg/55">{error}</p>
               <div className="mt-6 flex flex-wrap items-center justify-center gap-2.5">
                 <button type="button" onClick={retry} className="btn btn-primary btn-sm">
                   <RotateCcw className="h-3.5 w-3.5" />
@@ -1445,25 +1436,25 @@ export default function VideoPlayer({ titleId, episodeId, restart = false }: Vid
           >
             {menu === 'subtitles' && (
               <div className="menu-panel absolute bottom-full right-3 mb-2 max-h-[19rem] w-72 overflow-y-auto p-2 sm:right-5">
-                <p className="px-2 pb-2 pt-1 text-[0.55rem] font-bold uppercase tracking-[0.18em] text-white/25">Subtitles</p>
+                <p className="px-2 pb-2 pt-1 text-[0.55rem] font-bold uppercase tracking-[0.18em] text-fg/55">Subtitles</p>
                 <button
                   type="button"
                   onClick={() => changeSubtitle(-1)}
                   className={cn(
                     'flex w-full items-center justify-between gap-2 rounded-lg px-2.5 py-2 text-left text-[0.72rem] font-semibold transition-colors',
-                    subtitleIndex < 0 ? 'bg-white/[0.08] text-white' : 'text-white/50 hover:bg-white/[0.05] hover:text-white',
+                    subtitleIndex < 0 ? 'bg-fg/[0.08] text-fg' : 'text-fg/60 hover:bg-fg/[0.05] hover:text-fg',
                   )}
                 >
                   Off
                   {subtitleIndex < 0 ? <Check className="h-3.5 w-3.5 text-accent-300" /> : null}
                 </button>
                 {embeddedLoading || embeddedError || embeddedTracks.length > 0 ? (
-                  <div className="mt-1 border-t border-white/[0.06] pt-2">
-                    <p className="px-2 pb-1 text-[0.55rem] font-bold uppercase tracking-[0.16em] text-white/25">
+                  <div className="mt-1 border-t border-fg/[0.06] pt-2">
+                    <p className="px-2 pb-1 text-[0.55rem] font-bold uppercase tracking-[0.16em] text-fg/55">
                       Embedded in this file
                     </p>
                     {embeddedLoading ? (
-                      <p className="flex items-center gap-2 px-2.5 py-2 text-[0.64rem] text-white/30">
+                      <p className="flex items-center gap-2 px-2.5 py-2 text-[0.64rem] text-fg/55">
                         <LoaderCircle className="h-3 w-3 animate-spin" />
                         Checking subtitle streams…
                       </p>
@@ -1492,8 +1483,8 @@ export default function VideoPlayer({ titleId, episodeId, restart = false }: Vid
                             className={cn(
                               'flex w-full items-center justify-between gap-2 rounded-lg px-2.5 py-2 text-left text-[0.72rem] font-semibold transition-colors',
                               active
-                                ? 'bg-white/[0.08] text-white'
-                                : 'text-white/50 hover:bg-white/[0.05] hover:text-white',
+                                ? 'bg-fg/[0.08] text-fg'
+                                : 'text-fg/60 hover:bg-fg/[0.05] hover:text-fg',
                               !track.supported && 'opacity-45',
                             )}
                             title={track.reason ?? track.codec}
@@ -1501,7 +1492,7 @@ export default function VideoPlayer({ titleId, episodeId, restart = false }: Vid
                           >
                             <span className="min-w-0 truncate">
                               {track.label}
-                              <span className="ml-1.5 text-[0.55rem] font-bold uppercase text-white/20">{track.format}</span>
+                              <span className="ml-1.5 text-[0.55rem] font-bold uppercase text-fg/55">{track.format}</span>
                               {track.default ? (
                                 <span className="ml-1.5 text-[0.5rem] font-bold uppercase tracking-wide text-accent-300/70">
                                   default
@@ -1517,7 +1508,7 @@ export default function VideoPlayer({ titleId, episodeId, restart = false }: Vid
                                 </span>
                               ) : null}
                               {!track.supported ? (
-                                <span className="ml-1.5 text-[0.55rem] font-bold uppercase text-white/20">VLC</span>
+                                <span className="ml-1.5 text-[0.55rem] font-bold uppercase text-fg/55">VLC</span>
                               ) : null}
                             </span>
                             {preparing ? (
@@ -1532,8 +1523,8 @@ export default function VideoPlayer({ titleId, episodeId, restart = false }: Vid
                   </div>
                 ) : null}
                 {subtitles.length > 0 ? (
-                  <div className="mt-1 border-t border-white/[0.06] pt-2">
-                    <p className="px-2 pb-1 text-[0.55rem] font-bold uppercase tracking-[0.16em] text-white/25">
+                  <div className="mt-1 border-t border-fg/[0.06] pt-2">
+                    <p className="px-2 pb-1 text-[0.55rem] font-bold uppercase tracking-[0.16em] text-fg/55">
                       Next to this video
                     </p>
                     {subtitles.map((track, index) => (
@@ -1544,14 +1535,14 @@ export default function VideoPlayer({ titleId, episodeId, restart = false }: Vid
                         className={cn(
                           'flex w-full items-center justify-between gap-2 rounded-lg px-2.5 py-2 text-left text-[0.72rem] font-semibold transition-colors',
                           subtitleIndex === index
-                            ? 'bg-white/[0.08] text-white'
-                            : 'text-white/50 hover:bg-white/[0.05] hover:text-white',
+                            ? 'bg-fg/[0.08] text-fg'
+                            : 'text-fg/60 hover:bg-fg/[0.05] hover:text-fg',
                         )}
                         title={track.path}
                       >
                         <span className="min-w-0 truncate">
                           {track.label}
-                          <span className="ml-1.5 text-[0.55rem] font-bold uppercase text-white/20">{track.format}</span>
+                          <span className="ml-1.5 text-[0.55rem] font-bold uppercase text-fg/55">{track.format}</span>
                         </span>
                         {subtitleIndex === index ? <Check className="h-3.5 w-3.5 shrink-0 text-accent-300" /> : null}
                       </button>
@@ -1559,8 +1550,8 @@ export default function VideoPlayer({ titleId, episodeId, restart = false }: Vid
                   </div>
                 ) : null}
                 {localSubs.length > 0 ? (
-                  <div className="mt-1 border-t border-white/[0.06] pt-2">
-                    <p className="px-2 pb-1 text-[0.55rem] font-bold uppercase tracking-[0.16em] text-white/25">
+                  <div className="mt-1 border-t border-fg/[0.06] pt-2">
+                    <p className="px-2 pb-1 text-[0.55rem] font-bold uppercase tracking-[0.16em] text-fg/55">
                       Loaded from your device
                     </p>
                     {localSubs.map((sub, i) => {
@@ -1573,14 +1564,14 @@ export default function VideoPlayer({ titleId, episodeId, restart = false }: Vid
                           className={cn(
                             'flex w-full items-center justify-between gap-2 rounded-lg px-2.5 py-2 text-left text-[0.72rem] font-semibold transition-colors',
                             subtitleIndex === index
-                              ? 'bg-white/[0.08] text-white'
-                              : 'text-white/50 hover:bg-white/[0.05] hover:text-white',
+                              ? 'bg-fg/[0.08] text-fg'
+                              : 'text-fg/60 hover:bg-fg/[0.05] hover:text-fg',
                           )}
                           title={sub.label}
                         >
                           <span className="min-w-0 truncate">
                             {sub.label}
-                            <span className="ml-1.5 text-[0.55rem] font-bold uppercase text-white/20">loaded</span>
+                            <span className="ml-1.5 text-[0.55rem] font-bold uppercase text-fg/55">loaded</span>
                           </span>
                           {subtitleIndex === index ? <Check className="h-3.5 w-3.5 shrink-0 text-accent-300" /> : null}
                         </button>
@@ -1593,14 +1584,14 @@ export default function VideoPlayer({ titleId, episodeId, restart = false }: Vid
                 embeddedTracks.length === 0 &&
                 subtitles.length === 0 &&
                 localSubs.length === 0 ? (
-                  <p className="px-2.5 py-3 text-[0.64rem] leading-relaxed text-white/30">
+                  <p className="px-2.5 py-3 text-[0.64rem] leading-relaxed text-fg/55">
                     No subtitles were found for this file. Load one from your device below.
                   </p>
                 ) : null}
                 <button
                   type="button"
                   onClick={() => subtitleFileRef.current?.click()}
-                  className="mt-1 flex w-full items-center gap-2 rounded-lg px-2.5 py-2 text-left text-[0.72rem] font-semibold text-accent-300 transition-colors hover:bg-white/[0.05]"
+                  className="mt-1 flex w-full items-center gap-2 rounded-lg px-2.5 py-2 text-left text-[0.72rem] font-semibold text-accent-300 transition-colors hover:bg-fg/[0.05]"
                 >
                   <FileUp className="h-3.5 w-3.5" />
                   Load subtitle file…
@@ -1609,7 +1600,7 @@ export default function VideoPlayer({ titleId, episodeId, restart = false }: Vid
                   <p className="px-2.5 pb-1 text-[0.62rem] leading-relaxed text-accent-300">{subtitleNotice}</p>
                 ) : null}
                 {subtitleIndex >= 0 ? (
-                  <div className="flex items-center justify-between gap-2 border-t border-white/[0.06] px-2.5 py-2 text-[0.64rem] font-semibold text-white/45">
+                  <div className="flex items-center justify-between gap-2 border-t border-fg/[0.06] px-2.5 py-2 text-[0.64rem] font-semibold text-fg/55">
                     <span className="tabular-nums">
                       Sync {subtitleOffset > 0 ? '+' : ''}
                       {subtitleOffset.toFixed(1)}s
@@ -1618,7 +1609,7 @@ export default function VideoPlayer({ titleId, episodeId, restart = false }: Vid
                       <button
                         type="button"
                         onClick={() => shiftSubtitles(-0.5)}
-                        className="flex h-7 w-7 items-center justify-center rounded-md border border-white/10 text-white/60 transition-colors hover:bg-white/[0.08] hover:text-white"
+                        className="flex h-7 w-7 items-center justify-center rounded-md border border-fg/10 text-fg/60 transition-colors hover:bg-fg/[0.08] hover:text-fg"
                         aria-label="Show subtitles earlier"
                         title="Show subtitles earlier"
                       >
@@ -1627,7 +1618,7 @@ export default function VideoPlayer({ titleId, episodeId, restart = false }: Vid
                       <button
                         type="button"
                         onClick={() => shiftSubtitles(0.5)}
-                        className="flex h-7 w-7 items-center justify-center rounded-md border border-white/10 text-white/60 transition-colors hover:bg-white/[0.08] hover:text-white"
+                        className="flex h-7 w-7 items-center justify-center rounded-md border border-fg/10 text-fg/60 transition-colors hover:bg-fg/[0.08] hover:text-fg"
                         aria-label="Show subtitles later"
                         title="Show subtitles later"
                       >
@@ -1636,7 +1627,7 @@ export default function VideoPlayer({ titleId, episodeId, restart = false }: Vid
                     </span>
                   </div>
                 ) : null}
-                <p className="border-t border-white/[0.06] px-2.5 pb-1 pt-2 text-[0.55rem] leading-relaxed text-white/25">
+                <p className="border-t border-fg/[0.06] px-2.5 pb-1 pt-2 text-[0.55rem] leading-relaxed text-fg/55">
                   Supports .srt, .vtt, .ass and .ssa. Files you load stay in your browser and are not uploaded.
                 </p>
               </div>
@@ -1644,7 +1635,7 @@ export default function VideoPlayer({ titleId, episodeId, restart = false }: Vid
 
             {menu === 'speed' && (
               <div className="menu-panel absolute bottom-full right-3 mb-2 w-44 p-2 sm:right-5">
-                <p className="px-2 pb-2 pt-1 text-[0.55rem] font-bold uppercase tracking-[0.18em] text-white/25">Playback speed</p>
+                <p className="px-2 pb-2 pt-1 text-[0.55rem] font-bold uppercase tracking-[0.18em] text-fg/55">Playback speed</p>
                 {SPEEDS.map((speed) => (
                   <button
                     key={speed}
@@ -1656,8 +1647,8 @@ export default function VideoPlayer({ titleId, episodeId, restart = false }: Vid
                     className={cn(
                       'flex w-full items-center justify-between rounded-lg px-2.5 py-1.5 text-[0.72rem] font-semibold transition-colors',
                       rate === speed
-                        ? 'bg-white/[0.08] text-white'
-                        : 'text-white/50 hover:bg-white/[0.05] hover:text-white',
+                        ? 'bg-fg/[0.08] text-fg'
+                        : 'text-fg/60 hover:bg-fg/[0.05] hover:text-fg',
                     )}
                   >
                     {speed === 1 ? 'Normal' : `${speed}×`}
@@ -1669,7 +1660,7 @@ export default function VideoPlayer({ titleId, episodeId, restart = false }: Vid
 
             {menu === 'audio' && (
               <div className="menu-panel absolute bottom-full right-3 mb-2 w-64 p-2 sm:right-5">
-                <p className="px-2 pb-2 pt-1 text-[0.55rem] font-bold uppercase tracking-[0.18em] text-white/25">Audio track</p>
+                <p className="px-2 pb-2 pt-1 text-[0.55rem] font-bold uppercase tracking-[0.18em] text-fg/55">Audio track</p>
                 {audioTracks.map((track, index) => (
                   <button
                     key={`${track.label}-${index}`}
@@ -1678,14 +1669,14 @@ export default function VideoPlayer({ titleId, episodeId, restart = false }: Vid
                     className={cn(
                       'flex w-full items-center justify-between rounded-lg px-2.5 py-2 text-left text-[0.72rem] font-semibold transition-colors',
                       audioIndex === index
-                        ? 'bg-white/[0.08] text-white'
-                        : 'text-white/50 hover:bg-white/[0.05] hover:text-white',
+                        ? 'bg-fg/[0.08] text-fg'
+                        : 'text-fg/60 hover:bg-fg/[0.05] hover:text-fg',
                     )}
                   >
                     <span className="truncate">
                       {track.label}
                       {track.language ? (
-                        <span className="ml-1.5 text-[0.55rem] font-bold uppercase text-white/20">{track.language}</span>
+                        <span className="ml-1.5 text-[0.55rem] font-bold uppercase text-fg/55">{track.language}</span>
                       ) : null}
                     </span>
                     {audioIndex === index ? <Check className="h-3.5 w-3.5 text-accent-300" /> : null}
@@ -1696,8 +1687,8 @@ export default function VideoPlayer({ titleId, episodeId, restart = false }: Vid
 
             <div className="mb-2.5">
               <div className="group/seek relative h-4">
-                <div className="pointer-events-none absolute inset-x-0 top-1/2 h-1 -translate-y-1/2 overflow-hidden rounded-full bg-white/15">
-                  <div className="absolute inset-y-0 left-0 bg-white/25" style={{ width: `${bufferedPercent}%` }} />
+                <div className="pointer-events-none absolute inset-x-0 top-1/2 h-1 -translate-y-1/2 overflow-hidden rounded-sm bg-fg/15">
+                  <div className="absolute inset-y-0 left-0 bg-fg/25" style={{ width: `${bufferedPercent}%` }} />
                   <div className="absolute inset-y-0 left-0 bg-accent" style={{ width: `${playedPercent}%` }} />
                 </div>
                 <input
@@ -1717,7 +1708,7 @@ export default function VideoPlayer({ titleId, episodeId, restart = false }: Vid
               <button
                 type="button"
                 onClick={togglePlay}
-                className="flex h-9 w-9 items-center justify-center rounded-full bg-white text-black transition-transform hover:scale-105"
+                className="flex h-9 w-9 items-center justify-center rounded-sm bg-fg text-bg transition-transform hover:scale-105"
                 aria-label={playing ? 'Pause' : 'Play'}
               >
                 {playing ? <Pause className="h-4 w-4 fill-current" /> : <Play className="h-4 w-4 translate-x-[1px] fill-current" />}
@@ -1727,7 +1718,7 @@ export default function VideoPlayer({ titleId, episodeId, restart = false }: Vid
                 <button
                   type="button"
                   onClick={() => goToEpisode(nextEpisode)}
-                  className="hidden h-9 w-9 items-center justify-center rounded-full text-white/60 transition-colors hover:bg-white/10 hover:text-white sm:flex"
+                  className="hidden h-9 w-9 items-center justify-center rounded-sm text-fg/60 transition-colors hover:bg-fg/10 hover:text-fg sm:flex"
                   aria-label="Next episode"
                   title="Next episode (N)"
                 >
@@ -1739,7 +1730,7 @@ export default function VideoPlayer({ titleId, episodeId, restart = false }: Vid
                 <button
                   type="button"
                   onClick={toggleMute}
-                  className="flex h-9 w-9 items-center justify-center rounded-full text-white/65 transition-colors hover:bg-white/10 hover:text-white"
+                  className="flex h-9 w-9 items-center justify-center rounded-sm text-fg/65 transition-colors hover:bg-fg/10 hover:text-fg"
                   aria-label={muted ? 'Unmute' : 'Mute'}
                 >
                   {muted || volume === 0 ? <VolumeX className="h-4 w-4" /> : <Volume2 className="h-4 w-4" />}
@@ -1764,10 +1755,10 @@ export default function VideoPlayer({ titleId, episodeId, restart = false }: Vid
                 />
               </div>
 
-              <div className="ml-1 flex items-baseline gap-1 text-[0.62rem] font-semibold tabular-nums text-white/60">
+              <div className="ml-1 flex items-baseline gap-1 text-[0.62rem] font-semibold tabular-nums text-fg/60">
                 <span>{formatTime(currentTime)}</span>
-                <span className="text-white/25">/</span>
-                <span className="text-white/35">{duration ? formatTime(duration) : '—'}</span>
+                <span className="text-fg/55">/</span>
+                <span className="text-fg/55">{duration ? formatTime(duration) : '—'}</span>
               </div>
 
               <div className="ml-auto flex items-center gap-0.5 sm:gap-1.5">
@@ -1777,8 +1768,8 @@ export default function VideoPlayer({ titleId, episodeId, restart = false }: Vid
                     type="button"
                     onClick={() => setMenu(menu === 'subtitles' ? null : 'subtitles')}
                     className={cn(
-                      'relative flex h-9 w-9 items-center justify-center rounded-full transition-colors hover:bg-white/10',
-                      subtitleIndex >= 0 ? 'text-accent-300' : 'text-white/60 hover:text-white',
+                      'relative flex h-9 w-9 items-center justify-center rounded-sm transition-colors hover:bg-fg/10',
+                      subtitleIndex >= 0 ? 'text-accent-300' : 'text-fg/60 hover:text-fg',
                     )}
                     aria-label="Subtitles"
                     aria-expanded={menu === 'subtitles'}
@@ -1806,7 +1797,7 @@ export default function VideoPlayer({ titleId, episodeId, restart = false }: Vid
                   <button
                     type="button"
                     onClick={() => setMenu(menu === 'audio' ? null : 'audio')}
-                    className="flex h-9 w-9 items-center justify-center rounded-full text-white/60 transition-colors hover:bg-white/10 hover:text-white"
+                    className="flex h-9 w-9 items-center justify-center rounded-sm text-fg/60 transition-colors hover:bg-fg/10 hover:text-fg"
                     aria-label="Audio tracks"
                     aria-expanded={menu === 'audio'}
                   >
@@ -1817,7 +1808,7 @@ export default function VideoPlayer({ titleId, episodeId, restart = false }: Vid
                 <button
                   type="button"
                   onClick={() => setMenu(menu === 'speed' ? null : 'speed')}
-                  className="flex h-9 items-center gap-1 rounded-full px-2 text-[0.66rem] font-bold tabular-nums text-white/60 transition-colors hover:bg-white/10 hover:text-white"
+                  className="flex h-9 items-center gap-1 rounded-sm px-2 text-[0.66rem] font-bold tabular-nums text-fg/60 transition-colors hover:bg-fg/10 hover:text-fg"
                   aria-label="Playback speed"
                   aria-expanded={menu === 'speed'}
                 >
@@ -1830,8 +1821,8 @@ export default function VideoPlayer({ titleId, episodeId, restart = false }: Vid
                     type="button"
                     onClick={() => void togglePip()}
                     className={cn(
-                      'flex h-9 w-9 items-center justify-center rounded-full transition-colors hover:bg-white/10',
-                      isPip ? 'text-accent-300' : 'text-white/60 hover:text-white',
+                      'flex h-9 w-9 items-center justify-center rounded-sm transition-colors hover:bg-fg/10',
+                      isPip ? 'text-accent-300' : 'text-fg/60 hover:text-fg',
                     )}
                     aria-label="Picture in picture"
                     title="Picture in picture (P)"
@@ -1843,7 +1834,7 @@ export default function VideoPlayer({ titleId, episodeId, restart = false }: Vid
                 <button
                   type="button"
                   onClick={() => void toggleFullscreen()}
-                  className="flex h-9 w-9 items-center justify-center rounded-full text-white/60 transition-colors hover:bg-white/10 hover:text-white"
+                  className="flex h-9 w-9 items-center justify-center rounded-sm text-fg/60 transition-colors hover:bg-fg/10 hover:text-fg"
                   aria-label={isFullscreen ? 'Exit fullscreen' : 'Fullscreen'}
                   title="Fullscreen (F)"
                 >
@@ -1864,26 +1855,26 @@ export default function VideoPlayer({ titleId, episodeId, restart = false }: Vid
               {activeEpisode?.size ? <span className="badge">{formatBytes(activeEpisode.size)}</span> : null}
             </div>
 
-            <h1 className="mt-3 truncate text-[1.4rem] font-bold tracking-tight text-white sm:text-[1.7rem]">
+            <h1 className="mt-3 truncate text-[1.4rem] font-bold tracking-tight text-fg sm:text-[1.7rem]">
               {isSeries && activeEpisode
                 ? activeEpisode.name || `${title.title} · Episode ${activeEpisode.episode}`
                 : title.title}
             </h1>
-            <p className="mt-1.5 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[0.68rem] font-medium text-white/35">
+            <p className="mt-1.5 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[0.68rem] font-medium text-fg/55">
               {isSeries ? <span>{title.title}</span> : null}
               {title.year ? <span>{title.year}</span> : null}
               {!isSeries && title.runtime ? <span>{formatRuntime(title.runtime)}</span> : null}
-              <span className="h-1 w-1 rounded-full bg-white/15" />
+              <span className="h-1 w-1 rounded-full bg-fg/15" />
               <span>Direct from your local server</span>
               {duration > 0 ? (
                 <>
-                  <span className="h-1 w-1 rounded-full bg-white/15" />
+                  <span className="h-1 w-1 rounded-full bg-fg/15" />
                   <span className="tabular-nums">{formatTime(duration)}</span>
                 </>
               ) : null}
               {title.rating ? (
                 <>
-                  <span className="h-1 w-1 rounded-full bg-white/15" />
+                  <span className="h-1 w-1 rounded-full bg-fg/15" />
                   <span className="text-amber-300/80">{title.rating.toFixed(1)} / 10</span>
                 </>
               ) : null}
@@ -1929,15 +1920,15 @@ export default function VideoPlayer({ titleId, episodeId, restart = false }: Vid
                 Original quality
               </span>
             </div>
-            <p className="mt-3 break-all font-mono text-[0.66rem] leading-relaxed text-white/45">{sourcePath || '—'}</p>
+            <p className="mt-3 break-all font-mono text-[0.66rem] leading-relaxed text-fg/55">{sourcePath || '—'}</p>
             <div className="mt-4 grid grid-cols-2 gap-3 text-[0.66rem] sm:grid-cols-3">
               <div>
-                <p className="text-[0.54rem] font-bold uppercase tracking-[0.16em] text-white/25">Format</p>
-                <p className="mt-1 font-semibold uppercase text-white/65">{sourceExtension || '—'}</p>
+                <p className="text-[0.54rem] font-bold uppercase tracking-[0.16em] text-fg/55">Format</p>
+                <p className="mt-1 font-semibold uppercase text-fg/65">{sourceExtension || '—'}</p>
               </div>
               <div>
-                <p className="text-[0.54rem] font-bold uppercase tracking-[0.16em] text-white/25">Subtitles</p>
-                <p className="mt-1 font-semibold text-white/65">
+                <p className="text-[0.54rem] font-bold uppercase tracking-[0.16em] text-fg/55">Subtitles</p>
+                <p className="mt-1 font-semibold text-fg/65">
                   {availableSubtitleCount > 0
                     ? `${availableSubtitleCount} found`
                     : embeddedLoading
@@ -1948,17 +1939,17 @@ export default function VideoPlayer({ titleId, episodeId, restart = false }: Vid
                 </p>
               </div>
               <div>
-                <p className="text-[0.54rem] font-bold uppercase tracking-[0.16em] text-white/25">Server</p>
-                <p className="mt-1 font-semibold text-white/65">Local network</p>
+                <p className="text-[0.54rem] font-bold uppercase tracking-[0.16em] text-fg/55">Server</p>
+                <p className="mt-1 font-semibold text-fg/65">Local network</p>
               </div>
             </div>
           </div>
 
           <div className="panel p-4 sm:p-5">
             <p className="eyebrow">Playback help</p>
-            <p className="mt-3 text-[0.76rem] leading-relaxed text-white/45">
+            <p className="mt-3 text-[0.76rem] leading-relaxed text-fg/55">
               Browsers cannot decode every codec — MKV containers, HEVC video and AC3 audio are common problems. The file
-              is <span className="font-semibold text-white/70">not downloaded</span> when you use VLC: it streams directly
+              is <span className="font-semibold text-fg/70">not downloaded</span> when you use VLC: it streams directly
               from the same server and seeks instantly.
             </p>
             <div className="mt-4 flex flex-wrap gap-2">
@@ -1980,9 +1971,9 @@ export default function VideoPlayer({ titleId, episodeId, restart = false }: Vid
                 VLC playlist
               </a>
             </div>
-            <p className="mt-3 text-[0.6rem] leading-relaxed text-white/25">
-              Tip: in VLC use <span className="font-semibold text-white/45">Media → Open Network Stream</span> and paste
-              the copied stream link. For one-click playback, run <span className="font-semibold text-white/45">npm run vlc</span>{' '}
+            <p className="mt-3 text-[0.6rem] leading-relaxed text-fg/55">
+              Tip: in VLC use <span className="font-semibold text-fg/55">Media → Open Network Stream</span> and paste
+              the copied stream link. For one-click playback, run <span className="font-semibold text-fg/55">npm run vlc</span>{' '}
               and leave the companion running on this computer.
             </p>
             {vlcHint ? (
@@ -2001,31 +1992,31 @@ export default function VideoPlayer({ titleId, episodeId, restart = false }: Vid
             <button
               type="button"
               onClick={() => goToEpisode(nextEpisode)}
-              className="group flex w-full items-center gap-4 rounded-2xl border border-white/[0.07] bg-white/[0.025] p-3.5 text-left transition-colors hover:border-white/[0.14] hover:bg-white/[0.045] sm:p-4"
+              className="group flex w-full items-center gap-4 rounded-2xl border border-fg/[0.07] bg-fg/[0.025] p-3.5 text-left transition-colors hover:border-fg/[0.14] hover:bg-fg/[0.045] sm:p-4"
             >
-              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-white/[0.04] text-white/50 transition-colors group-hover:text-white">
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-fg/10 bg-fg/[0.04] text-fg/60 transition-colors group-hover:text-fg">
                 <SkipForward className="h-4 w-4" />
               </span>
               <span className="min-w-0 flex-1">
                 <span className="block text-[0.55rem] font-bold uppercase tracking-[0.18em] text-accent-300/80">Up next</span>
-                <span className="mt-1 block truncate text-[0.82rem] font-semibold text-white/85">
+                <span className="mt-1 block truncate text-[0.82rem] font-semibold text-fg/85">
                   {episodeCode(nextEpisode.season, nextEpisode.episode)} · {nextEpisode.name || `Episode ${nextEpisode.episode}`}
                 </span>
-                <span className="mt-0.5 block text-[0.62rem] text-white/30">
+                <span className="mt-0.5 block text-[0.62rem] text-fg/55">
                   {formatBytes(nextEpisode.size)} · {nextEpisode.extension.toUpperCase()}
                   {nextEpisode.subtitles.length > 0 ? ` · ${nextEpisode.subtitles.length} subtitle track${nextEpisode.subtitles.length === 1 ? '' : 's'}` : ''}
                 </span>
               </span>
-              <ChevronRight className="h-4 w-4 shrink-0 text-white/25 transition-transform group-hover:translate-x-0.5 group-hover:text-white/60" />
+              <ChevronRight className="h-4 w-4 shrink-0 text-fg/55 transition-transform group-hover:translate-x-0.5 group-hover:text-fg/60" />
             </button>
           </div>
         ) : null}
 
-        <div className="mt-5 hidden items-center justify-between border-t border-white/[0.055] px-1 pt-4 sm:flex">
-          <div className="flex flex-wrap items-center gap-4 text-[0.6rem] font-medium text-white/20">
+        <div className="mt-5 hidden items-center justify-between border-t border-fg/[0.055] px-1 pt-4 sm:flex">
+          <div className="flex flex-wrap items-center gap-4 text-[0.6rem] font-medium text-fg/55">
             {shortcuts.slice(0, 4).map((shortcut) => (
               <span key={shortcut.keys} className="flex items-center gap-1.5">
-                <kbd className="rounded border border-white/10 bg-white/[0.03] px-1.5 py-0.5 text-[0.54rem] font-semibold text-white/30">
+                <kbd className="rounded border border-fg/10 bg-fg/[0.03] px-1.5 py-0.5 text-[0.54rem] font-semibold text-fg/55">
                   {shortcut.keys}
                 </kbd>
                 {shortcut.label}
@@ -2034,12 +2025,12 @@ export default function VideoPlayer({ titleId, episodeId, restart = false }: Vid
             <button
               type="button"
               onClick={() => setShortcutsOpen(true)}
-              className="text-[0.6rem] font-semibold text-white/30 transition-colors hover:text-white/70"
+              className="text-[0.6rem] font-semibold text-fg/55 transition-colors hover:text-fg/70"
             >
               All shortcuts
             </button>
           </div>
-          <span className="text-[0.6rem] font-medium text-white/20">
+          <span className="text-[0.6rem] font-medium text-fg/55">
             {isSeries ? `${sortedEpisodes.length} episodes in this series` : 'Original file · no transcoding'}
           </span>
         </div>

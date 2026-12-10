@@ -143,18 +143,18 @@ export default function HomeView() {
         )}
 
         {data && message && (
-          <div className="flex flex-col gap-3 rounded-xl border border-white/10 bg-white/[0.035] px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex flex-col gap-3 rounded-xl border border-fg/10 bg-fg/[0.035] px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex items-start gap-3">
-              <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-[#e50914]/25 bg-[#e50914]/10 text-[#e50914]">
+              <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-sm border border-accent/25 bg-accent/10 text-accent">
                 {scanRunning ? <RefreshCw className="h-3.5 w-3.5 animate-spin" /> : <WifiOff className="h-3.5 w-3.5" />}
               </span>
               <div>
-                <p className="text-xs font-semibold text-white">
+                <p className="text-xs font-semibold text-fg">
                   {scanRunning ? 'Library scan in progress' : 'Media server notice'}
                 </p>
-                <p className="mt-0.5 text-[11px] leading-relaxed text-neutral-400">{message}</p>
+                <p className="mt-0.5 text-[11px] leading-relaxed text-muted">{message}</p>
                 {scanRunning && (
-                  <div className="mt-1.5 flex flex-wrap gap-x-3.5 gap-y-1 text-[10px] font-medium text-neutral-500">
+                  <div className="mt-1.5 flex flex-wrap gap-x-3.5 gap-y-1 text-[10px] font-medium text-muted">
                     <span>{data.scan.scannedDirs.toLocaleString()} folders</span>
                     <span>{data.scan.discoveredFiles.toLocaleString()} videos</span>
                     <span>{data.scan.indexedTitles.toLocaleString()} titles</span>
@@ -201,11 +201,11 @@ export default function HomeView() {
             ))}
 
             {stats ? (
-              <section className="space-y-3 border-t border-white/10 pt-6">
+              <section className="space-y-3 border-t border-fg/10 pt-6">
                 <div className="flex items-end justify-between gap-3">
                   <div className="flex items-center gap-2">
-                    <span className="h-4 w-1 rounded-sm bg-[#e50914]" />
-                    <h2 className="text-base font-bold tracking-tight text-white sm:text-lg">Your library</h2>
+                    <span className="h-4 w-1 rounded-sm bg-accent" />
+                    <h2 className="text-base font-bold tracking-tight text-fg sm:text-lg">Your library</h2>
                   </div>
                   <div className="flex items-center gap-2">
                     <StatusPill online={online} loading={statusPending} />
@@ -213,7 +213,7 @@ export default function HomeView() {
                       type="button"
                       onClick={() => void sync()}
                       disabled={syncing || scanRunning}
-                      className="flex h-7 w-7 items-center justify-center rounded-full border border-white/10 bg-white/[0.04] text-neutral-400 transition hover:bg-white/10 hover:text-white disabled:opacity-50"
+                      className="flex h-9 w-9 items-center justify-center rounded-sm border border-fg/10 bg-fg/[0.04] text-muted transition hover:bg-fg/10 hover:text-fg disabled:opacity-50"
                       aria-label="Scan library"
                       title="Scan library"
                     >
@@ -227,16 +227,16 @@ export default function HomeView() {
                     <Link
                       key={stat.label}
                       href={stat.href}
-                      className="group flex items-center gap-3 rounded-xl border border-white/10 bg-[#151516] px-4 py-3 transition hover:border-[#e50914]/40 hover:bg-[#1a1a1c]"
+                      className="group flex items-center gap-3 rounded-xl border border-fg/10 bg-surface px-4 py-3 transition hover:border-fg/25 hover:bg-surface-2"
                     >
-                      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-white/[0.08] bg-white/[0.04] text-neutral-400 transition group-hover:text-[#e50914]">
+                      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-fg/[0.08] bg-fg/[0.04] text-muted transition group-hover:text-accent">
                         <stat.icon className="h-4 w-4" />
                       </span>
                       <span className="min-w-0">
-                        <span className="block truncate text-lg font-bold tabular-nums tracking-tight text-white">
+                        <span className="block truncate text-lg font-bold tabular-nums tracking-tight text-fg">
                           {stat.value}
                         </span>
-                        <span className="block text-[10px] font-semibold uppercase tracking-[0.14em] text-neutral-500">
+                        <span className="block text-[10px] font-semibold uppercase tracking-[0.14em] text-muted">
                           {stat.label}
                         </span>
                       </span>
@@ -246,13 +246,13 @@ export default function HomeView() {
 
                 {data.genres.length > 0 && (
                   <div className="flex flex-wrap items-center gap-2 pt-1">
-                    <span className="mr-1 text-[10px] font-bold uppercase tracking-[0.18em] text-neutral-500">Genres</span>
+                    <span className="mr-1 text-[10px] font-bold uppercase tracking-[0.18em] text-muted">Genres</span>
                     {data.genres.slice(0, 10).map((genre) => (
-                      <Link key={genre} href={`/movies?genre=${encodeURIComponent(genre)}`} className="chip !h-7 !text-[11px]">
+                      <Link key={genre} href={`/movies?genre=${encodeURIComponent(genre)}`} className="chip">
                         {genre}
                       </Link>
                     ))}
-                    <Link href="/genres" className="chip !h-7 !text-[11px]">
+                    <Link href="/genres" className="chip">
                       All genres <ArrowRight className="h-3 w-3" />
                     </Link>
                   </div>
@@ -260,17 +260,17 @@ export default function HomeView() {
 
                 {data.collections.length > 0 && (
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="mr-1 text-[10px] font-bold uppercase tracking-[0.18em] text-neutral-500">
+                    <span className="mr-1 text-[10px] font-bold uppercase tracking-[0.18em] text-muted">
                       Collections
                     </span>
                     {data.collections.slice(0, 8).map((collection) => (
                       <Link
                         key={collection.name}
                         href={`/movies?category=${encodeURIComponent(collection.name)}`}
-                        className="chip !h-7 !text-[11px]"
+                        className="chip"
                       >
                         {collection.name}
-                        <span className="text-white/25">{collection.count.toLocaleString()}</span>
+                        <span className="text-muted">{collection.count.toLocaleString()}</span>
                       </Link>
                     ))}
                   </div>
@@ -280,14 +280,14 @@ export default function HomeView() {
                   {features.map((feature) => (
                     <div
                       key={feature.title}
-                      className="flex items-start gap-3 rounded-xl border border-white/[0.07] bg-black/20 p-3.5"
+                      className="flex items-start gap-3 rounded-xl border border-fg/[0.07] bg-black/20 p-3.5"
                     >
-                      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-white/[0.045] text-[#e50914]">
+                      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-fg/[0.045] text-accent">
                         <feature.icon className="h-4 w-4" />
                       </span>
                       <div>
-                        <p className="text-xs font-semibold text-white">{feature.title}</p>
-                        <p className="mt-0.5 text-[11px] leading-relaxed text-neutral-400">{feature.description}</p>
+                        <p className="text-xs font-semibold text-fg">{feature.title}</p>
+                        <p className="mt-0.5 text-[11px] leading-relaxed text-muted">{feature.description}</p>
                       </div>
                     </div>
                   ))}

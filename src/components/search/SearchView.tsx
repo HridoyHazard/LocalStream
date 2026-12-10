@@ -67,12 +67,11 @@ function saveRecent(query: string) {
 
 function SpotlightResult({ item }: { item: TitleSummary }) {
   return (
-    <div className="group relative mb-8 overflow-hidden rounded-2xl border border-white/10 bg-[#151516]">
-      <div className="pointer-events-none absolute -right-24 -top-24 h-64 w-64 rounded-full bg-[#e50914]/[0.09] blur-[80px]" />
+    <div className="group relative mb-8 overflow-hidden rounded-2xl border border-fg/10 bg-surface">
       <div className="relative flex flex-col gap-5 p-4 sm:flex-row sm:items-center sm:p-5">
         <Link
           href={detailsHref(item)}
-          className="relative block h-44 w-28 shrink-0 overflow-hidden rounded-xl border border-white/15 shadow-[0_24px_50px_-20px_rgba(0,0,0,0.8)] sm:h-48 sm:w-32"
+          className="relative block h-44 w-28 shrink-0 overflow-hidden rounded-xl border border-fg/15  sm:h-48 sm:w-32"
         >
           <Poster
             title={item.title}
@@ -83,30 +82,30 @@ function SpotlightResult({ item }: { item: TitleSummary }) {
           />
         </Link>
         <div className="min-w-0 flex-1">
-          <span className="inline-flex items-center gap-1.5 rounded bg-[#e50914] px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white">
+          <span className="inline-flex items-center gap-1.5 rounded bg-accent px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-fg">
             Top match
           </span>
           <Link href={detailsHref(item)} className="mt-2 block">
-            <h2 className="text-[1.6rem] font-bold leading-tight tracking-[-0.02em] text-white transition-colors group-hover:text-[#ff6b73] sm:text-[2rem]">
+            <h2 className="text-[1.6rem] font-bold leading-tight tracking-[-0.02em] text-fg sm:text-[2rem]">
               {item.title}
             </h2>
           </Link>
-          <p className="mt-2.5 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[0.7rem] font-semibold text-white/45">
+          <p className="mt-2.5 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[0.7rem] font-semibold text-muted">
             <span>{metaLine(item)}</span>
             {item.rating ? (
               <>
-                <span className="h-1 w-1 rounded-full bg-white/20" />
+                <span className="h-1 w-1 rounded-full bg-fg/20" />
                 <span className="text-amber-300">{item.rating.toFixed(1)} / 10</span>
               </>
             ) : null}
             {item.language ? (
               <>
-                <span className="h-1 w-1 rounded-full bg-white/20" />
+                <span className="h-1 w-1 rounded-full bg-fg/20" />
                 <span>{item.language}</span>
               </>
             ) : null}
           </p>
-          <p className="mt-3 line-clamp-3 max-w-2xl text-[0.82rem] leading-relaxed text-white/45">
+          <p className="mt-3 line-clamp-3 max-w-2xl text-[0.82rem] leading-relaxed text-muted">
             {item.overview || `${item.title} is available on your local media server and streams directly in original quality.`}
           </p>
           <div className="mt-5 flex flex-wrap items-center gap-2.5">
@@ -225,14 +224,14 @@ export default function SearchView({ initialQuery, initialFilters = {} }: Search
             runSearch(query);
           }}
         >
-          <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[#e50914]" />
+          <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-accent" />
           <input
             ref={inputRef}
             type="search"
             value={query}
             onChange={(event) => setQuery(event.target.value)}
-            placeholder="Try “Avngers Endgame”, “Interstllar” or “Jhon Wick”…"
-            className="h-12 w-full rounded-full border border-white/15 bg-white/[0.06] pl-11 pr-32 text-[0.92rem] font-medium text-white outline-none transition-colors placeholder:text-neutral-500 focus:border-[#e50914]/70 focus:bg-[#1a1a1e] focus:ring-2 focus:ring-[#e50914]/20"
+            placeholder="Search movies & series…"
+            className="h-12 w-full rounded-sm border border-fg/15 bg-fg/[0.06] pl-11 pr-32 text-[0.92rem] font-medium text-fg outline-none transition-colors placeholder:text-muted focus:border-accent/70 focus:bg-surface-2 focus:ring-2 focus:ring-accent/20"
             aria-label="Search the library"
             autoComplete="off"
             spellCheck={false}
@@ -246,7 +245,7 @@ export default function SearchView({ initialQuery, initialFilters = {} }: Search
                   setQuery('');
                   inputRef.current?.focus();
                 }}
-                className="flex h-8 w-8 items-center justify-center rounded-full bg-white/[0.07] text-white/40 transition-colors hover:bg-white/[0.12] hover:text-white"
+                className="flex h-9 w-9 items-center justify-center rounded-sm bg-fg/[0.07] text-muted transition-colors hover:bg-fg/[0.12] hover:text-fg"
                 aria-label="Clear search"
               >
                 <X className="h-3.5 w-3.5" />
@@ -261,7 +260,7 @@ export default function SearchView({ initialQuery, initialFilters = {} }: Search
 
       <div className="container-page py-8 sm:py-10">
         <div className="mb-8 space-y-3">
-          <div className="no-scrollbar flex items-center gap-1.5 overflow-x-auto">
+          <div className="flex flex-wrap items-center gap-1.5">
             {(
               [
                 { value: 'all' as const, label: 'All titles' },
@@ -273,21 +272,21 @@ export default function SearchView({ initialQuery, initialFilters = {} }: Search
                 key={option.value}
                 type="button"
                 onClick={() => setKind(option.value)}
-                className={cn('chip !h-8 shrink-0 text-[0.7rem]', kind === option.value && 'chip-active')}
+                className={cn('chip shrink-0', kind === option.value && 'chip-active')}
               >
                 {option.value === 'movie' ? <Clapperboard className="h-3 w-3" /> : null}
                 {option.label}
               </button>
             ))}
 
-            <span className="mx-1 h-4 w-px shrink-0 bg-white/[0.08]" />
+            <span className="mx-1 h-4 w-px shrink-0 bg-fg/[0.08]" />
 
-            <div className="relative flex h-8 shrink-0 items-center">
-              <CalendarDays className="pointer-events-none absolute left-2.5 h-3 w-3 text-white/25" />
+            <div className="relative flex h-9 shrink-0 items-center">
+              <CalendarDays className="pointer-events-none absolute left-2.5 h-3 w-3 text-muted" />
               <select
                 value={year}
                 onChange={(event) => setYear(event.target.value)}
-                className="h-8 cursor-pointer appearance-none rounded-full border border-white/[0.08] bg-white/[0.035] pl-7 pr-7 text-[0.66rem] font-semibold text-white/50 outline-none transition-colors hover:border-white/[0.16] hover:text-white/80"
+                className="h-9 cursor-pointer appearance-none rounded-sm border border-fg/[0.08] bg-fg/[0.035] pl-7 pr-7 text-[0.66rem] font-semibold text-fg/60 outline-none transition-colors hover:border-fg/[0.16] hover:text-fg/80"
                 aria-label="Filter by year"
               >
                 <option value="all">Any year</option>
@@ -297,15 +296,15 @@ export default function SearchView({ initialQuery, initialFilters = {} }: Search
                   </option>
                 ))}
               </select>
-              <ChevronDown className="pointer-events-none absolute right-2 h-2.5 w-2.5 text-white/25" />
+              <ChevronDown className="pointer-events-none absolute right-2 h-2.5 w-2.5 text-muted" />
             </div>
 
-            <div className="relative flex h-8 shrink-0 items-center">
-              <Sparkles className="pointer-events-none absolute left-2.5 h-3 w-3 text-white/25" />
+            <div className="relative flex h-9 shrink-0 items-center">
+              <Sparkles className="pointer-events-none absolute left-2.5 h-3 w-3 text-muted" />
               <select
                 value={genre}
                 onChange={(event) => setGenre(event.target.value)}
-                className="h-8 max-w-[11rem] cursor-pointer appearance-none rounded-full border border-white/[0.08] bg-white/[0.035] pl-7 pr-7 text-[0.66rem] font-semibold text-white/50 outline-none transition-colors hover:border-white/[0.16] hover:text-white/80"
+                className="h-9 max-w-[11rem] cursor-pointer appearance-none rounded-sm border border-fg/[0.08] bg-fg/[0.035] pl-7 pr-7 text-[0.66rem] font-semibold text-fg/60 outline-none transition-colors hover:border-fg/[0.16] hover:text-fg/80"
                 aria-label="Filter by genre"
               >
                 <option value="all">Any genre</option>
@@ -315,15 +314,15 @@ export default function SearchView({ initialQuery, initialFilters = {} }: Search
                   </option>
                 ))}
               </select>
-              <ChevronDown className="pointer-events-none absolute right-2 h-2.5 w-2.5 text-white/25" />
+              <ChevronDown className="pointer-events-none absolute right-2 h-2.5 w-2.5 text-muted" />
             </div>
 
-            <div className="relative flex h-8 shrink-0 items-center">
-              <Languages className="pointer-events-none absolute left-2.5 h-3 w-3 text-white/25" />
+            <div className="relative flex h-9 shrink-0 items-center">
+              <Languages className="pointer-events-none absolute left-2.5 h-3 w-3 text-muted" />
               <select
                 value={language}
                 onChange={(event) => setLanguage(event.target.value)}
-                className="h-8 max-w-[10rem] cursor-pointer appearance-none rounded-full border border-white/[0.08] bg-white/[0.035] pl-7 pr-7 text-[0.66rem] font-semibold text-white/50 outline-none transition-colors hover:border-white/[0.16] hover:text-white/80"
+                className="h-9 max-w-[10rem] cursor-pointer appearance-none rounded-sm border border-fg/[0.08] bg-fg/[0.035] pl-7 pr-7 text-[0.66rem] font-semibold text-fg/60 outline-none transition-colors hover:border-fg/[0.16] hover:text-fg/80"
                 aria-label="Filter by language"
               >
                 <option value="all">Any language</option>
@@ -333,15 +332,15 @@ export default function SearchView({ initialQuery, initialFilters = {} }: Search
                   </option>
                 ))}
               </select>
-              <ChevronDown className="pointer-events-none absolute right-2 h-2.5 w-2.5 text-white/25" />
+              <ChevronDown className="pointer-events-none absolute right-2 h-2.5 w-2.5 text-muted" />
             </div>
 
-            <div className="relative flex h-8 shrink-0 items-center">
-              <UserRound className="pointer-events-none absolute left-2.5 h-3 w-3 text-white/25" />
+            <div className="relative flex h-9 shrink-0 items-center">
+              <UserRound className="pointer-events-none absolute left-2.5 h-3 w-3 text-muted" />
               <select
                 value={actor}
                 onChange={(event) => setActor(event.target.value)}
-                className="h-8 max-w-[10rem] cursor-pointer appearance-none rounded-full border border-white/[0.08] bg-white/[0.035] pl-7 pr-7 text-[0.66rem] font-semibold text-white/50 outline-none transition-colors hover:border-white/[0.16] hover:text-white/80"
+                className="h-9 max-w-[10rem] cursor-pointer appearance-none rounded-sm border border-fg/[0.08] bg-fg/[0.035] pl-7 pr-7 text-[0.66rem] font-semibold text-fg/60 outline-none transition-colors hover:border-fg/[0.16] hover:text-fg/80"
                 aria-label="Filter by actor"
               >
                 <option value="all">Any actor</option>
@@ -351,15 +350,15 @@ export default function SearchView({ initialQuery, initialFilters = {} }: Search
                   </option>
                 ))}
               </select>
-              <ChevronDown className="pointer-events-none absolute right-2 h-2.5 w-2.5 text-white/25" />
+              <ChevronDown className="pointer-events-none absolute right-2 h-2.5 w-2.5 text-muted" />
             </div>
 
-            <div className="relative flex h-8 shrink-0 items-center">
-              <Users className="pointer-events-none absolute left-2.5 h-3 w-3 text-white/25" />
+            <div className="relative flex h-9 shrink-0 items-center">
+              <Users className="pointer-events-none absolute left-2.5 h-3 w-3 text-muted" />
               <select
                 value={director}
                 onChange={(event) => setDirector(event.target.value)}
-                className="h-8 max-w-[10rem] cursor-pointer appearance-none rounded-full border border-white/[0.08] bg-white/[0.035] pl-7 pr-7 text-[0.66rem] font-semibold text-white/50 outline-none transition-colors hover:border-white/[0.16] hover:text-white/80"
+                className="h-9 max-w-[10rem] cursor-pointer appearance-none rounded-sm border border-fg/[0.08] bg-fg/[0.035] pl-7 pr-7 text-[0.66rem] font-semibold text-fg/60 outline-none transition-colors hover:border-fg/[0.16] hover:text-fg/80"
                 aria-label="Filter by director"
               >
                 <option value="all">Any director</option>
@@ -369,14 +368,14 @@ export default function SearchView({ initialQuery, initialFilters = {} }: Search
                   </option>
                 ))}
               </select>
-              <ChevronDown className="pointer-events-none absolute right-2 h-2.5 w-2.5 text-white/25" />
+              <ChevronDown className="pointer-events-none absolute right-2 h-2.5 w-2.5 text-muted" />
             </div>
 
             {activeFilterCount > 0 && (
               <button
                 type="button"
                 onClick={clearFilters}
-                className="inline-flex h-8 shrink-0 items-center gap-1 px-2 text-[0.64rem] font-semibold text-white/30 transition-colors hover:text-white/70"
+                className="inline-flex min-h-9 shrink-0 items-center gap-1 px-2 text-[0.64rem] font-semibold text-muted transition-colors hover:text-fg"
               >
                 <FilterX className="h-3 w-3" />
                 Clear
@@ -386,13 +385,13 @@ export default function SearchView({ initialQuery, initialFilters = {} }: Search
 
           {recent.length > 0 && (
             <div className="flex flex-wrap items-center gap-1.5">
-              <span className="text-[0.56rem] font-bold uppercase tracking-[0.16em] text-white/20">Recent</span>
+              <span className="text-[0.56rem] font-bold uppercase tracking-[0.16em] text-muted">Recent</span>
               {recent.slice(0, 6).map((term) => (
                 <button
                   key={term}
                   type="button"
                   onClick={() => runSearch(term)}
-                  className="inline-flex h-7 items-center rounded-full border border-white/[0.06] bg-white/[0.025] px-2.5 text-[0.62rem] font-medium text-white/40 transition-colors hover:bg-white/[0.06] hover:text-white"
+                  className="inline-flex h-8 items-center rounded-sm border border-fg/[0.06] bg-fg/[0.025] px-2.5 text-[0.62rem] font-medium text-muted transition-colors hover:bg-fg/[0.06] hover:text-fg"
                 >
                   {term}
                 </button>
@@ -406,12 +405,12 @@ export default function SearchView({ initialQuery, initialFilters = {} }: Search
             <section>
               <div className="mb-4 flex items-center justify-between gap-3">
                 <div className="flex items-center gap-2">
-                  <span className="h-4 w-1 rounded-sm bg-[#e50914]" />
-                  <h2 className="text-base font-bold tracking-tight text-white sm:text-lg">Popular right now</h2>
+                  <span className="h-4 w-1 rounded-sm bg-accent" />
+                  <h2 className="text-base font-bold tracking-tight text-fg sm:text-lg">Popular right now</h2>
                 </div>
-                <Link href="/recently-added" className="inline-flex items-center gap-1 rounded-md px-2 py-1 text-xs font-semibold text-neutral-400 transition hover:bg-white/5 hover:text-white">
+                <Link href="/recently-added" className="inline-flex items-center gap-1 rounded-md px-2 py-1 text-xs font-semibold text-muted transition hover:bg-fg/5 hover:text-fg">
                   Recently added
-                  <ArrowRight className="h-3.5 w-3.5 text-[#e50914]" />
+                  <ArrowRight className="h-3.5 w-3.5 text-accent" />
                 </Link>
               </div>
               {popularData ? (
@@ -426,7 +425,7 @@ export default function SearchView({ initialQuery, initialFilters = {} }: Search
                 <p className="eyebrow">Your search history</p>
                 <div className="mt-4 flex flex-wrap gap-2">
                   {recent.map((term) => (
-                    <button key={term} type="button" onClick={() => runSearch(term)} className="chip !h-8">
+                    <button key={term} type="button" onClick={() => runSearch(term)} className="chip">
                       <Search className="h-3 w-3" />
                       {term}
                     </button>
@@ -449,7 +448,7 @@ export default function SearchView({ initialQuery, initialFilters = {} }: Search
           />
         ) : showSkeleton ? (
           <div>
-            <div className="mb-6 flex items-center gap-2 text-[0.72rem] font-medium text-white/35">
+            <div className="mb-6 flex items-center gap-2 text-[0.72rem] font-medium text-muted">
               <LoaderCircle className="h-3.5 w-3.5 animate-spin" />
               {debouncedQuery ? `Searching the library for “${debouncedQuery}”…` : 'Applying filters…'}
             </div>
@@ -484,11 +483,11 @@ export default function SearchView({ initialQuery, initialFilters = {} }: Search
         ) : (
           <div>
             <div className="mb-6 flex flex-wrap items-center justify-between gap-2">
-              <p className="text-[0.72rem] font-medium text-white/35">
-                <span className="font-bold text-white/75">{data?.total ?? results.length}</span> result
+              <p className="text-[0.72rem] font-medium text-muted">
+                <span className="font-bold text-fg/75">{data?.total ?? results.length}</span> result
                 {(data?.total ?? results.length) === 1 ? '' : 's'}
                 {debouncedQuery ? <> for “{debouncedQuery}”</> : ' for your filters'}
-                {data ? <span className="text-white/20"> · {data.tookMs} ms</span> : null}
+                {data ? <span className="text-muted"> · {data.tookMs} ms</span> : null}
               </p>
               {didYouMean ? (
                 <button
@@ -497,7 +496,7 @@ export default function SearchView({ initialQuery, initialFilters = {} }: Search
                     setQuery(didYouMean);
                     runSearch(didYouMean);
                   }}
-                  className="inline-flex items-center gap-1.5 rounded-full border border-amber-400/20 bg-amber-400/[0.07] px-3 py-1.5 text-[0.66rem] font-semibold text-amber-200/80 transition-colors hover:bg-amber-400/[0.12] hover:text-amber-100"
+                  className="inline-flex min-h-9 items-center gap-1.5 rounded-sm border border-amber-400/20 bg-amber-400/[0.07] px-3 py-1.5 text-[0.66rem] font-semibold text-amber-200/80 transition-colors hover:bg-amber-400/[0.12] hover:text-amber-100"
                 >
                   <Sparkles className="h-3 w-3" />
                   Did you mean {didYouMean}?
@@ -511,10 +510,10 @@ export default function SearchView({ initialQuery, initialFilters = {} }: Search
               <>
                 <div className="mb-4 flex items-center justify-between gap-3">
                   <div className="flex items-center gap-2">
-                    <span className="h-4 w-1 rounded-sm bg-[#e50914]" />
-                    <h2 className="text-base font-bold tracking-tight text-white sm:text-lg">More matches</h2>
+                    <span className="h-4 w-1 rounded-sm bg-accent" />
+                    <h2 className="text-base font-bold tracking-tight text-fg sm:text-lg">More matches</h2>
                   </div>
-                  <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-neutral-500">
+                  <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-muted">
                     Ranked by relevance
                   </span>
                 </div>

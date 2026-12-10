@@ -46,7 +46,7 @@ export default function BackToTop({ threshold = 400 }: { threshold?: number }) {
         onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
         aria-label="Scroll back to top"
         title={`Scroll to top (${Math.round(progress)}%)`}
-        className="group relative flex h-11 w-11 items-center justify-center rounded-full border border-white/10 bg-[#161619]/90 text-neutral-300 shadow-xl backdrop-blur-md transition-all duration-200 hover:border-[#e50914]/60 hover:bg-[#202024] hover:text-white active:scale-90"
+        className="group relative flex h-11 w-11 items-center justify-center rounded-sm border border-fg/10 bg-surface/90 text-fg/85   transition-all duration-200 hover:border-accent/60 hover:bg-surface-3 hover:text-fg active:scale-90"
       >
         <svg
           className="pointer-events-none absolute inset-0 h-full w-full -rotate-90 select-none"
@@ -66,7 +66,7 @@ export default function BackToTop({ threshold = 400 }: { threshold?: number }) {
             cy={size / 2}
             r={radius}
             fill="none"
-            stroke="#e50914"
+            stroke="rgb(var(--accent))"
             strokeWidth={strokeWidth}
             strokeDasharray={circumference}
             strokeDashoffset={offset}

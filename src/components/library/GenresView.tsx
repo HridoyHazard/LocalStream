@@ -99,28 +99,27 @@ export default function GenresView() {
                 <Link
                   key={genre}
                   href={`${base}?genre=${encodeURIComponent(genre)}`}
-                  className="group relative flex items-center justify-between overflow-hidden rounded-2xl border border-white/[0.075] bg-white/[0.025] px-5 py-5 transition-colors hover:border-white/[0.16] hover:bg-white/[0.045]"
+                  className="group relative flex items-center justify-between overflow-hidden rounded-2xl border border-fg/[0.075] bg-fg/[0.025] px-5 py-5 transition-colors hover:border-fg/[0.16] hover:bg-fg/[0.045]"
                 >
-                  <span className="pointer-events-none absolute -right-8 -top-8 h-24 w-24 rounded-full bg-accent/[0.08] blur-2xl transition-opacity group-hover:opacity-100" />
                   <span className="relative">
-                    <span className="block text-[1.05rem] font-bold tracking-tight text-white/85">{genre}</span>
-                    <span className="mt-0.5 block text-[0.6rem] font-semibold uppercase tracking-[0.14em] text-white/25">
+                    <span className="block text-[1.05rem] font-bold tracking-tight text-fg/85">{genre}</span>
+                    <span className="mt-0.5 block text-[0.6rem] font-semibold uppercase tracking-[0.14em] text-fg/55">
                       {kind === 'movie' ? 'Movies' : 'TV series'}
                     </span>
                   </span>
-                  <ChevronRight className="relative h-4 w-4 text-white/20 transition-transform group-hover:translate-x-0.5 group-hover:text-white/60" />
+                  <ChevronRight className="relative h-4 w-4 text-fg/55 transition-transform group-hover:translate-x-0.5 group-hover:text-fg/60" />
                 </Link>
               ))}
             </div>
           ) : (
-            <div className="rounded-2xl border border-white/[0.07] bg-white/[0.02] p-5 sm:p-6">
+            <div className="rounded-2xl border border-fg/[0.07] bg-fg/[0.02] p-5 sm:p-6">
               <div className="flex items-start gap-3">
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-white/[0.08] bg-white/[0.035] text-accent-300/80">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-fg/[0.08] bg-fg/[0.035] text-accent-300/80">
                   <Sparkles className="h-4 w-4" />
                 </span>
                 <div>
-                  <p className="text-[0.82rem] font-semibold text-white/70">Genres appear when metadata is available</p>
-                  <p className="mt-1.5 max-w-2xl text-[0.72rem] leading-relaxed text-white/35">
+                  <p className="text-[0.82rem] font-semibold text-fg/70">Genres appear when metadata is available</p>
+                  <p className="mt-1.5 max-w-2xl text-[0.72rem] leading-relaxed text-fg/55">
                     Your server folders do not carry genre tags. Add a TMDB API key in the environment and LocalStream
                     will enrich titles automatically; until then, use the collections and decades below — they come
                     straight from your real folder structure.
@@ -139,13 +138,13 @@ export default function GenresView() {
               <Link
                 key={decade}
                 href={`${base}?decade=${decade}`}
-                className="group relative overflow-hidden rounded-2xl border border-white/[0.075] bg-white/[0.022] px-4 py-5 transition-colors hover:border-white/[0.16] hover:bg-white/[0.045]"
+                className="group relative overflow-hidden rounded-2xl border border-fg/[0.075] bg-fg/[0.022] px-4 py-5 transition-colors hover:border-fg/[0.16] hover:bg-fg/[0.045]"
               >
                 <CalendarDays className="h-3.5 w-3.5 text-accent-300/70" />
-                <span className="mt-3 block font-display text-[2rem] leading-none tracking-wide text-white/20 transition-colors group-hover:text-white/40">
+                <span className="mt-3 block font-display text-[2rem] leading-none tracking-wide text-fg/55 transition-colors group-hover:text-fg/55">
                   {decade}s
                 </span>
-                <span className="mt-1.5 flex items-center gap-1 text-[0.6rem] font-semibold uppercase tracking-[0.14em] text-white/25">
+                <span className="mt-1.5 flex items-center gap-1 text-[0.6rem] font-semibold uppercase tracking-[0.14em] text-fg/55">
                   Explore
                   <ChevronRight className="h-2.5 w-2.5" />
                 </span>
@@ -173,15 +172,15 @@ export default function GenresView() {
                 <Link
                   key={collection.name}
                   href={`${base}?category=${encodeURIComponent(collection.name)}`}
-                  className="group flex items-center justify-between gap-3 rounded-xl border border-white/[0.07] bg-white/[0.022] px-4 py-3.5 transition-colors hover:border-white/[0.15] hover:bg-white/[0.045]"
+                  className="group flex items-center justify-between gap-3 rounded-xl border border-fg/[0.07] bg-fg/[0.022] px-4 py-3.5 transition-colors hover:border-fg/[0.15] hover:bg-fg/[0.045]"
                 >
                   <span className="flex min-w-0 items-center gap-3">
-                    <FolderHeart className="h-4 w-4 shrink-0 text-white/30" />
-                    <span className="truncate text-[0.78rem] font-semibold text-white/70 group-hover:text-white">
+                    <FolderHeart className="h-4 w-4 shrink-0 text-fg/55" />
+                    <span className="truncate text-[0.78rem] font-semibold text-fg/70 group-hover:text-fg">
                       {collection.name}
                     </span>
                   </span>
-                  <span className="shrink-0 text-[0.6rem] font-bold tabular-nums text-white/25">
+                  <span className="shrink-0 text-[0.6rem] font-bold tabular-nums text-fg/55">
                     {collection.count.toLocaleString()}
                   </span>
                 </Link>
@@ -190,8 +189,8 @@ export default function GenresView() {
           )}
         </section>
 
-        <div className="mt-10 rounded-2xl border border-white/[0.06] bg-white/[0.018] p-5">
-          <p className="text-[0.7rem] leading-relaxed text-white/30">
+        <div className="mt-10 rounded-2xl border border-fg/[0.06] bg-fg/[0.018] p-5">
+          <p className="text-[0.7rem] leading-relaxed text-fg/55">
             Collections mirror the top-level folders on your media server, so they stay accurate after every scan. Use
             the filters on the Movies or TV Series pages for finer discovery by year, language and genre.
           </p>

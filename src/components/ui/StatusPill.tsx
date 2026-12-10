@@ -14,7 +14,7 @@ export default function StatusPill({ online, loading, label, className, compact 
   return (
     <span
       className={cn(
-        'inline-flex items-center gap-2 rounded-full border border-white/[0.08] bg-white/[0.035] font-semibold text-white/55',
+        'inline-flex items-center gap-2 rounded-sm border border-fg/[0.08] bg-fg/[0.035] font-semibold text-fg/55',
         compact ? 'h-7 px-2.5 text-[0.6rem]' : 'h-8 px-3 text-[0.64rem]',
         className,
       )}
@@ -28,7 +28,7 @@ export default function StatusPill({ online, loading, label, className, compact 
         {!loading && (
           <span
             className={cn(
-              'absolute inline-flex h-full w-full rounded-full opacity-70',
+              'absolute inline-flex h-full w-full rounded-sm opacity-70',
               online ? 'animate-ping bg-emerald-400' : 'bg-amber-400',
             )}
           />
@@ -36,7 +36,7 @@ export default function StatusPill({ online, loading, label, className, compact 
         <span
           className={cn(
             'relative inline-flex h-1.5 w-1.5 rounded-full',
-            loading ? 'bg-white/40' : online ? 'bg-emerald-400' : 'bg-amber-400',
+            loading ? 'bg-fg/40' : online ? 'bg-emerald-400' : 'bg-amber-400',
           )}
         />
       </span>

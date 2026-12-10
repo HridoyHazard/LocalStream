@@ -128,13 +128,13 @@ export default function WatchlistView() {
             >
               <div className="flex shrink-0 flex-wrap items-center justify-end gap-3">
                 {loading ? (
-                  <span className="inline-flex items-center gap-1.5 text-[0.66rem] font-semibold text-white/30">
+                  <span className="inline-flex items-center gap-1.5 text-[0.66rem] font-semibold text-fg/55">
                     <LoaderCircle className="h-3 w-3 animate-spin" />
                     Refreshing
                   </span>
                 ) : null}
                 {missing > 0 ? (
-                  <p className="rounded-full border border-amber-300/20 bg-amber-300/[0.07] px-2.5 py-1 text-[0.62rem] font-medium text-amber-200/70">
+                  <p className="rounded-sm border border-amber-300/20 bg-amber-300/[0.07] px-2.5 py-1 text-[0.62rem] font-medium text-amber-200/70">
                     {missing} saved title{missing === 1 ? '' : 's'} missing from the current scan
                   </p>
                 ) : null}
@@ -157,7 +157,7 @@ export default function WatchlistView() {
               ))}
             </div>
 
-            <div className="mt-10 flex items-center justify-center gap-2 text-[0.62rem] font-medium text-white/25">
+            <div className="mt-10 flex items-center justify-center gap-2 text-[0.62rem] font-medium text-fg/55">
               <LoaderCircle className={loading ? 'h-3 w-3 animate-spin' : 'hidden'} />
               Saved locally · no account required
             </div>

@@ -173,7 +173,7 @@ export default function RecentlyAddedView() {
               count={formatCount(total, 'title')}
               className="mb-6"
             >
-              <span className="shrink-0 rounded-full border border-white/[0.08] bg-white/[0.03] px-2.5 py-1 text-[0.62rem] font-semibold uppercase tracking-[0.14em] text-white/40">
+              <span className="shrink-0 rounded-sm border border-fg/[0.08] bg-fg/[0.03] px-2.5 py-1 text-[0.62rem] font-semibold uppercase tracking-[0.14em] text-fg/55">
                 Newest first
               </span>
             </SectionHeading>
@@ -198,7 +198,7 @@ export default function RecentlyAddedView() {
 
             <div className="mt-10 flex flex-col items-center gap-3">
               {loadingMore ? (
-                <span className="inline-flex items-center gap-2 text-[0.72rem] font-semibold text-white/40">
+                <span className="inline-flex items-center gap-2 text-[0.72rem] font-semibold text-fg/55">
                   <LoaderCircle className="h-4 w-4 animate-spin" />
                   Loading more titles…
                 </span>
@@ -208,7 +208,7 @@ export default function RecentlyAddedView() {
                   Load more
                 </button>
               ) : (
-                <p className={cn('text-[0.62rem] font-medium uppercase tracking-[0.16em] text-white/20')}>
+                <p className={cn('text-[0.62rem] font-medium uppercase tracking-[0.16em] text-fg/55')}>
                   {items.length.toLocaleString()} of {total.toLocaleString()} titles shown
                 </p>
               )}

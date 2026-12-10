@@ -40,7 +40,6 @@ import {
   vlcUrl,
   watchHref,
 } from '@/lib/media-links';
-import { getPosterPalette, paletteStyle } from '@/lib/design/palette';
 import {
   getProgress,
   getProgressRatio,
@@ -66,13 +65,13 @@ function PersonAvatar({ name, image }: { name: string; image?: string | null }) 
         src={image}
         alt=""
         loading="lazy"
-        className="h-10 w-10 rounded-full border border-white/10 object-cover"
+        className="h-10 w-10 rounded-full border border-fg/10 object-cover"
         onError={() => setFailed(true)}
       />
     );
   }
   return (
-    <span className="flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-white/[0.05] text-[0.72rem] font-bold text-white/55">
+    <span className="flex h-10 w-10 items-center justify-center rounded-full border border-fg/10 bg-fg/[0.05] text-[0.72rem] font-bold text-fg/55">
       {name
         .split(/\s+/)
         .slice(0, 2)
@@ -85,30 +84,30 @@ function PersonAvatar({ name, image }: { name: string; image?: string | null }) 
 function DetailsSkeleton() {
   return (
     <div>
-      <section className="relative overflow-hidden border-b border-white/[0.05]">
-        <div className="absolute inset-0 bg-[radial-gradient(90%_120%_at_78%_8%,#241318_0%,transparent_56%),linear-gradient(152deg,#12090b_0%,#070709_65%)]" />
+      <section className="relative overflow-hidden border-b border-fg/[0.05]">
+        <div className="absolute inset-0 bg-bg" />
         <div className="hero-veil" />
         <div className="container-page relative z-10 py-8 sm:py-10">
           <div
             role="status"
             aria-live="polite"
-            className="mb-6 inline-flex items-center gap-2 rounded-full border border-white/[0.08] bg-white/[0.035] px-3 py-1.5 text-[0.62rem] font-semibold uppercase tracking-[0.16em] text-white/45"
+            className="mb-6 inline-flex items-center gap-2 rounded-sm border border-fg/[0.08] bg-fg/[0.035] px-3 py-1.5 text-[0.62rem] font-semibold uppercase tracking-[0.16em] text-fg/55"
           >
             <LoaderCircle className="h-3.5 w-3.5 animate-spin text-accent-300" />
             Loading title…
           </div>
-          <div className="skeleton h-3 w-56 rounded-full" />
+          <div className="skeleton h-3 w-56 rounded-sm" />
           <div className="mt-9 grid gap-10 lg:grid-cols-[18rem_minmax(0,1fr)] xl:grid-cols-[20rem_minmax(0,1fr)]">
-            <div className="skeleton mx-auto aspect-[2/3] w-full max-w-[17rem] rounded-[20px] lg:mx-0 lg:max-w-none" />
+            <div className="skeleton mx-auto aspect-[2/3] w-full max-w-[17rem] rounded-xl lg:mx-0 lg:max-w-none" />
             <div className="space-y-4 self-center">
-              <div className="skeleton h-4 w-40 rounded-full" />
+              <div className="skeleton h-4 w-40 rounded-sm" />
               <div className="skeleton h-16 w-[75%] rounded-xl" />
-              <div className="skeleton h-3 w-1/2 rounded-full" />
-              <div className="skeleton h-3 w-[60%] rounded-full" />
-              <div className="skeleton h-3 w-[48%] rounded-full" />
+              <div className="skeleton h-3 w-1/2 rounded-sm" />
+              <div className="skeleton h-3 w-[60%] rounded-sm" />
+              <div className="skeleton h-3 w-[48%] rounded-sm" />
               <div className="mt-7 flex gap-3">
-                <div className="skeleton h-11 w-36 rounded-full" />
-                <div className="skeleton h-11 w-32 rounded-full" />
+                <div className="skeleton h-11 w-36 rounded-sm" />
+                <div className="skeleton h-11 w-32 rounded-sm" />
               </div>
             </div>
           </div>
@@ -214,7 +213,6 @@ export default function DetailsView({ titleId }: DetailsViewProps) {
   }, []);
 
   const title = response?.title;
-  const palette = useMemo(() => (title ? getPosterPalette(`${title.title}-${title.year ?? ''}`) : null), [title]);
   const isSeries = title?.kind === 'series';
   const progressTarget = progress?.episodeId ?? title?.episodes[0]?.id ?? null;
 
@@ -359,34 +357,33 @@ export default function DetailsView({ titleId }: DetailsViewProps) {
 
   return (
     <div>
-      <section className="relative isolate overflow-hidden border-b border-white/[0.055]" style={palette ? paletteStyle(palette) : undefined}>
+      <section className="relative isolate overflow-hidden border-b border-fg/[0.055]">
         {title.backdropUrl ? (
           <>
             <img src={title.backdropUrl} alt="" className="absolute inset-0 h-full w-full object-cover object-center opacity-55" />
-            <div className="absolute inset-0 bg-[linear-gradient(90deg,#0d0d0e_0%,rgba(13,13,14,0.88)_32%,rgba(13,13,14,0.35)_72%,rgba(13,13,14,0.55)_100%)]" />
-            <div className="absolute inset-0 bg-[linear-gradient(0deg,#0d0d0e_2%,transparent_48%)]" />
+            <div className="absolute inset-0 bg-[linear-gradient(90deg,rgb(var(--bg))_0%,rgb(var(--bg)/0.88)_32%,rgb(var(--bg)/0.35)_72%,rgb(var(--bg)/0.55)_100%)]" />
+            <div className="absolute inset-0 bg-[linear-gradient(0deg,rgb(var(--bg))_2%,transparent_48%)]" />
           </>
         ) : (
           <>
             <div className="hero-art" />
-            <div className="hero-orb !left-[78%] !top-[10%] !opacity-25" />
             <div className="hero-grid" />
-            <div className="absolute inset-0 bg-gradient-to-b from-[#0d0d0e]/25 via-transparent to-[#0d0d0e]" />
-            <div className="absolute inset-0 bg-gradient-to-r from-[#0d0d0e]/75 via-[#0d0d0e]/25 to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-b from-bg/25 via-transparent to-bg" />
+            <div className="absolute inset-0 bg-gradient-to-r from-bg/75 via-bg/25 to-transparent" />
           </>
         )}
 
         <div className="container-page relative z-10 py-8 sm:py-10">
-          <nav className="flex items-center gap-1.5 text-[0.66rem] font-medium text-white/35" aria-label="Breadcrumb">
-            <Link href="/" className="transition-colors hover:text-white">
+          <nav className="flex items-center gap-1.5 text-[0.66rem] font-medium text-fg/55" aria-label="Breadcrumb">
+            <Link href="/" className="transition-colors hover:text-fg">
               Home
             </Link>
-            <ChevronRight className="h-3 w-3 text-white/20" />
-            <Link href={isSeries ? '/series' : '/movies'} className="transition-colors hover:text-white">
+            <ChevronRight className="h-3 w-3 text-fg/55" />
+            <Link href={isSeries ? '/series' : '/movies'} className="transition-colors hover:text-fg">
               {isSeries ? 'TV Series' : 'Movies'}
             </Link>
-            <ChevronRight className="h-3 w-3 text-white/20" />
-            <span className="max-w-[16rem] truncate text-white/60">{title.title}</span>
+            <ChevronRight className="h-3 w-3 text-fg/55" />
+            <span className="max-w-[16rem] truncate text-fg/60">{title.title}</span>
           </nav>
 
           {offline || !hasStream ? (
@@ -413,8 +410,7 @@ export default function DetailsView({ titleId }: DetailsViewProps) {
           <div className="mt-8 grid gap-10 lg:grid-cols-[18rem_minmax(0,1fr)] lg:gap-14 xl:grid-cols-[20rem_minmax(0,1fr)]">
             <div className="mx-auto w-full max-w-[17rem] lg:mx-0 lg:max-w-none">
               <div className="relative">
-                <div className="absolute -inset-6 rounded-[2rem] bg-[radial-gradient(circle,var(--p-glow),transparent_68%)] opacity-20 blur-2xl" />
-                <div className="relative aspect-[2/3] overflow-hidden rounded-[20px] border border-white/[0.15] shadow-[0_40px_90px_-30px_rgba(0,0,0,0.95)]">
+                <div className="relative aspect-[2/3] overflow-hidden rounded-xl border border-fg/[0.15] ">
                   <Poster
                     title={title.title}
                     kind={title.kind}
@@ -427,40 +423,40 @@ export default function DetailsView({ titleId }: DetailsViewProps) {
               </div>
 
               <div className="panel mt-5 hidden overflow-hidden lg:block">
-                <div className="flex items-center justify-between border-b border-white/[0.06] px-4 py-3">
-                  <span className="text-[0.58rem] font-bold uppercase tracking-[0.18em] text-white/30">Quick facts</span>
-                  <span className="text-[0.58rem] font-semibold tabular-nums text-white/20">
+                <div className="flex items-center justify-between border-b border-fg/[0.06] px-4 py-3">
+                  <span className="text-[0.58rem] font-bold uppercase tracking-[0.18em] text-fg/55">Quick facts</span>
+                  <span className="text-[0.58rem] font-semibold tabular-nums text-fg/55">
                     {title.tmdbId ? 'TMDB enriched' : title.metadataStatus === 'live' ? 'Live catalogue' : 'Local index'}
                   </span>
                 </div>
-                <dl className="divide-y divide-white/[0.05] text-[0.7rem]">
+                <dl className="divide-y divide-fg/[0.05] text-[0.7rem]">
                   <div className="flex items-center justify-between px-4 py-2.5">
-                    <dt className="text-white/35">Format</dt>
-                    <dd className="font-semibold uppercase text-white/70">{title.extension || '—'}</dd>
+                    <dt className="text-fg/55">Format</dt>
+                    <dd className="font-semibold uppercase text-fg/70">{title.extension || '—'}</dd>
                   </div>
                   <div className="flex items-center justify-between px-4 py-2.5">
-                    <dt className="text-white/35">Collection</dt>
-                    <dd className="max-w-[11rem] truncate text-right font-semibold text-white/70">
+                    <dt className="text-fg/55">Collection</dt>
+                    <dd className="max-w-[11rem] truncate text-right font-semibold text-fg/70">
                       {title.category ?? (isSeries ? 'TV Series' : 'Movies')}
                     </dd>
                   </div>
                   <div className="flex items-center justify-between px-4 py-2.5">
-                    <dt className="text-white/35">Released</dt>
-                    <dd className="font-semibold tabular-nums text-white/70">{title.year ?? '—'}</dd>
+                    <dt className="text-fg/55">Released</dt>
+                    <dd className="font-semibold tabular-nums text-fg/70">{title.year ?? '—'}</dd>
                   </div>
                   {title.runtime ? (
                     <div className="flex items-center justify-between px-4 py-2.5">
-                      <dt className="text-white/35">Runtime</dt>
-                      <dd className="font-semibold text-white/70">{formatRuntime(title.runtime)}</dd>
+                      <dt className="text-fg/55">Runtime</dt>
+                      <dd className="font-semibold text-fg/70">{formatRuntime(title.runtime)}</dd>
                     </div>
                   ) : null}
                   <div className="flex items-center justify-between px-4 py-2.5">
-                    <dt className="text-white/35">Library size</dt>
-                    <dd className="font-semibold tabular-nums text-white/70">{formatBytes(title.totalSize)}</dd>
+                    <dt className="text-fg/55">Library size</dt>
+                    <dd className="font-semibold tabular-nums text-fg/70">{formatBytes(title.totalSize)}</dd>
                   </div>
                   <div className="flex items-center justify-between px-4 py-2.5">
-                    <dt className="text-white/35">Source</dt>
-                    <dd className="flex items-center gap-1.5 font-semibold text-white/70">
+                    <dt className="text-fg/55">Source</dt>
+                    <dd className="flex items-center gap-1.5 font-semibold text-fg/70">
                       <span className={cn('h-1 w-1 rounded-full', offline ? 'bg-amber-400' : 'bg-emerald-400')} />
                       {offline ? 'Server offline' : 'Local network'}
                     </dd>
@@ -476,7 +472,7 @@ export default function DetailsView({ titleId }: DetailsViewProps) {
                   <Link
                     key={genre}
                     href={`/${isSeries ? 'series' : 'movies'}?genre=${encodeURIComponent(genre)}`}
-                    className="badge transition-colors hover:border-white/25 hover:bg-white/[0.1]"
+                    className="badge transition-colors hover:border-fg/25 hover:bg-fg/[0.1]"
                   >
                     {genre}
                   </Link>
@@ -484,29 +480,29 @@ export default function DetailsView({ titleId }: DetailsViewProps) {
                 {title.metadataStatus === 'matched' ? <span className="badge">TMDB matched</span> : null}
               </div>
 
-              <h1 className="hero-title mt-4 max-w-[18ch] text-white">{title.title}</h1>
+              <h1 className="hero-title mt-4 max-w-[18ch] text-fg">{title.title}</h1>
 
               {title.tagline ? (
-                <p className="mt-3 max-w-2xl text-[0.92rem] italic text-white/45">{title.tagline}</p>
+                <p className="mt-3 max-w-2xl text-[0.92rem] italic text-fg/55">{title.tagline}</p>
               ) : null}
 
-              <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-2 text-[0.72rem] font-semibold text-white/55">
+              <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-2 text-[0.72rem] font-semibold text-fg/55">
                 {title.rating ? (
                   <span className="inline-flex items-center gap-1.5 text-amber-300">
                     <Star className="h-3.5 w-3.5 fill-current" />
                     {title.rating.toFixed(1)}
-                    {title.voteCount ? <span className="text-white/25">({title.voteCount.toLocaleString()})</span> : null}
+                    {title.voteCount ? <span className="text-fg/55">({title.voteCount.toLocaleString()})</span> : null}
                   </span>
                 ) : null}
                 {mediaMeta.map((value, index) => (
                   <span key={`${value}-${index}`} className="inline-flex items-center gap-3">
-                    {index > 0 || title.rating ? <span className="h-1 w-1 rounded-full bg-white/25" /> : null}
+                    {index > 0 || title.rating ? <span className="h-1 w-1 rounded-full bg-fg/25" /> : null}
                     {value}
                   </span>
                 ))}
               </div>
 
-              <p className="mt-5 max-w-[64ch] text-pretty text-[0.9rem] leading-relaxed text-white/55">
+              <p className="mt-5 max-w-[64ch] text-pretty text-[0.9rem] leading-relaxed text-fg/55">
                 {title.overview ||
                   (isSeries
                     ? `${title.title} is a series from your local media server. Every episode streams directly in original quality with instant seeking — no cloud service in between.`
@@ -514,9 +510,9 @@ export default function DetailsView({ titleId }: DetailsViewProps) {
               </p>
 
               {progress && (
-                <div className="mt-6 max-w-md rounded-2xl border border-white/[0.07] bg-black/25 p-4 backdrop-blur-md">
+                <div className="mt-6 max-w-md rounded-2xl border border-fg/[0.07] bg-black/25 p-4 ">
                   <div className="flex items-center justify-between text-[0.62rem] font-semibold">
-                    <span className="inline-flex items-center gap-1.5 text-white/45">
+                    <span className="inline-flex items-center gap-1.5 text-fg/55">
                       <Clock3 className="h-3 w-3" />
                       {progress.kind === 'series' && progress.season
                         ? `Resume ${episodeCode(progress.season, progress.episode)}`
@@ -536,7 +532,7 @@ export default function DetailsView({ titleId }: DetailsViewProps) {
                       removeProgress(title.id);
                       setProgress(null);
                     }}
-                    className="mt-2.5 text-[0.6rem] font-medium text-white/25 transition-colors hover:text-white/60"
+                    className="mt-2.5 text-[0.6rem] font-medium text-fg/55 transition-colors hover:text-fg/60"
                   >
                     Clear playback progress
                   </button>
@@ -601,12 +597,12 @@ export default function DetailsView({ titleId }: DetailsViewProps) {
                 ].map((fact) => (
                   <div
                     key={fact.label}
-                    className="flex items-center gap-3 rounded-xl border border-white/[0.06] bg-white/[0.025] px-3.5 py-3 backdrop-blur-sm"
+                    className="flex items-center gap-3 rounded-xl border border-fg/[0.06] bg-fg/[0.025] px-3.5 py-3 "
                   >
                     <fact.icon className="h-4 w-4 shrink-0 text-accent-300/80" />
                     <div>
-                      <p className="text-[0.64rem] font-semibold text-white/65">{fact.label}</p>
-                      <p className="text-[0.58rem] text-white/30">{fact.value}</p>
+                      <p className="text-[0.64rem] font-semibold text-fg/65">{fact.label}</p>
+                      <p className="text-[0.58rem] text-fg/55">{fact.value}</p>
                     </div>
                   </div>
                 ))}
@@ -644,11 +640,11 @@ export default function DetailsView({ titleId }: DetailsViewProps) {
             </div>
 
             <div className="panel overflow-hidden">
-              <div className="flex items-center justify-between border-b border-white/[0.06] px-4 py-3 text-[0.6rem] font-bold uppercase tracking-[0.16em] text-white/30 sm:px-5">
+              <div className="flex items-center justify-between border-b border-fg/[0.06] px-4 py-3 text-[0.6rem] font-bold uppercase tracking-[0.16em] text-fg/55 sm:px-5">
                 <span>Season {activeSeason}</span>
                 <span>{activeEpisodes.length} episodes</span>
               </div>
-              <ol className="divide-y divide-white/[0.05]">
+              <ol className="divide-y divide-fg/[0.05]">
                 {activeEpisodes.map((episode) => {
                   const active = progress?.episodeId === episode.id;
                   const ratio = active && progress?.duration ? getProgressRatio(progress) : 0;
@@ -658,7 +654,7 @@ export default function DetailsView({ titleId }: DetailsViewProps) {
                         href={watchHref(title, { episode: episode.id })}
                         className={cn(
                           'flex items-center gap-3.5 px-4 py-3.5 transition-colors sm:gap-5 sm:px-5',
-                          active ? 'bg-accent/[0.055]' : 'hover:bg-white/[0.03]',
+                          active ? 'bg-accent/[0.055]' : 'hover:bg-fg/[0.03]',
                         )}
                       >
                         <span
@@ -666,14 +662,14 @@ export default function DetailsView({ titleId }: DetailsViewProps) {
                             'flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border text-[0.72rem] font-bold tabular-nums',
                             active
                               ? 'border-accent/30 bg-accent/15 text-accent-200'
-                              : 'border-white/[0.08] bg-white/[0.035] text-white/45',
+                              : 'border-fg/[0.08] bg-fg/[0.035] text-fg/55',
                           )}
                         >
                           {String(episode.episode).padStart(2, '0')}
                         </span>
                         <span className="min-w-0 flex-1">
                           <span className="flex flex-wrap items-center gap-2">
-                            <span className="truncate text-[0.84rem] font-semibold text-white/85">
+                            <span className="truncate text-[0.84rem] font-semibold text-fg/85">
                               {episode.name || `Episode ${episode.episode}`}
                             </span>
                             {active ? (
@@ -682,19 +678,19 @@ export default function DetailsView({ titleId }: DetailsViewProps) {
                               </span>
                             ) : null}
                             {episode.subtitles.length > 0 ? (
-                              <span className="inline-flex items-center gap-1 text-[0.55rem] font-semibold text-white/25">
+                              <span className="inline-flex items-center gap-1 text-[0.55rem] font-semibold text-fg/55">
                                 <Captions className="h-2.5 w-2.5" />
                                 {episode.subtitles.length}
                               </span>
                             ) : null}
                           </span>
-                          <span className="mt-1 flex flex-wrap items-center gap-2 text-[0.62rem] text-white/30">
+                          <span className="mt-1 flex flex-wrap items-center gap-2 text-[0.62rem] text-fg/55">
                             <span className="uppercase">{episode.extension}</span>
-                            <span className="h-1 w-1 rounded-full bg-white/15" />
+                            <span className="h-1 w-1 rounded-full bg-fg/15" />
                             <span>{formatBytes(episode.size)}</span>
                             {active && progress ? (
                               <>
-                                <span className="h-1 w-1 rounded-full bg-white/15" />
+                                <span className="h-1 w-1 rounded-full bg-fg/15" />
                                 <span className="text-accent-300/80">
                                   {formatTime(progress.currentTime)} watched
                                 </span>
@@ -707,7 +703,7 @@ export default function DetailsView({ titleId }: DetailsViewProps) {
                             </span>
                           ) : null}
                         </span>
-                        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/10 bg-white/[0.04] text-white/45 transition-all duration-300 group-hover:scale-105 group-hover:border-white/25 group-hover:bg-white group-hover:text-black">
+                        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-sm border border-fg/10 bg-fg/[0.04] text-fg/55 transition-all duration-300 group-hover:scale-105 group-hover:border-fg/25 group-hover:bg-fg group-hover:text-bg">
                           <Play className="h-3 w-3 translate-x-[1px] fill-current" />
                         </span>
                       </Link>
@@ -718,7 +714,7 @@ export default function DetailsView({ titleId }: DetailsViewProps) {
             </div>
 
             {currentEpisode ? (
-              <p className="mt-3 text-[0.62rem] text-white/25">
+              <p className="mt-3 text-[0.62rem] text-fg/55">
                 Episodes stream from the same local server. Use VLC for files with codecs your browser cannot decode.
               </p>
             ) : null}
@@ -728,10 +724,10 @@ export default function DetailsView({ titleId }: DetailsViewProps) {
         <div className="grid gap-6 lg:grid-cols-[1.4fr_1fr]">
           <div className="panel p-6 sm:p-7">
             <p className="eyebrow">About this presentation</p>
-            <h2 className="mt-3 text-xl font-bold tracking-tight text-white">
+            <h2 className="mt-3 text-xl font-bold tracking-tight text-fg">
               {isSeries ? 'Episodes from your local library' : 'A film from your local library'}
             </h2>
-            <div className="mt-4 space-y-3 text-[0.82rem] leading-relaxed text-white/45">
+            <div className="mt-4 space-y-3 text-[0.82rem] leading-relaxed text-fg/55">
               {title.overview ? (
                 <p>{title.overview}</p>
               ) : (
@@ -747,10 +743,10 @@ export default function DetailsView({ titleId }: DetailsViewProps) {
             </div>
 
             {title.directors.length > 0 || title.cast.length > 0 ? (
-              <div className="mt-6 border-t border-white/[0.06] pt-5">
+              <div className="mt-6 border-t border-fg/[0.06] pt-5">
                 {title.directors.length > 0 ? (
                   <div>
-                    <p className="text-[0.58rem] font-bold uppercase tracking-[0.16em] text-white/25">Directed by</p>
+                    <p className="text-[0.58rem] font-bold uppercase tracking-[0.16em] text-fg/55">Directed by</p>
                     <div className="mt-2 flex flex-wrap gap-1.5">
                       {title.directors.map((name) => (
                         <Link
@@ -767,19 +763,19 @@ export default function DetailsView({ titleId }: DetailsViewProps) {
 
                 {title.cast.length > 0 ? (
                   <div className="mt-5">
-                    <p className="text-[0.58rem] font-bold uppercase tracking-[0.16em] text-white/25">Cast</p>
+                    <p className="text-[0.58rem] font-bold uppercase tracking-[0.16em] text-fg/55">Cast</p>
                     <div className="mt-3 grid gap-2 sm:grid-cols-2">
                       {title.cast.slice(0, 8).map((person) => (
                         <Link
                           key={`${person.name}-${person.character ?? ''}`}
                           href={`/search?q=${encodeURIComponent(person.name)}&actor=${encodeURIComponent(person.name)}`}
-                          className="flex items-center gap-2.5 rounded-xl border border-white/[0.055] bg-white/[0.02] p-2 transition-colors hover:border-white/15 hover:bg-white/[0.045]"
+                          className="flex items-center gap-2.5 rounded-xl border border-fg/[0.055] bg-fg/[0.02] p-2 transition-colors hover:border-fg/15 hover:bg-fg/[0.045]"
                         >
                           <PersonAvatar name={person.name} image={person.profileUrl} />
                           <span className="min-w-0">
-                            <span className="block truncate text-[0.72rem] font-semibold text-white/75">{person.name}</span>
+                            <span className="block truncate text-[0.72rem] font-semibold text-fg/75">{person.name}</span>
                             {person.character ? (
-                              <span className="block truncate text-[0.6rem] text-white/30">{person.character}</span>
+                              <span className="block truncate text-[0.6rem] text-fg/55">{person.character}</span>
                             ) : null}
                           </span>
                         </Link>
@@ -790,26 +786,26 @@ export default function DetailsView({ titleId }: DetailsViewProps) {
               </div>
             ) : null}
 
-            <div className="mt-6 grid gap-3 border-t border-white/[0.06] pt-5 text-[0.7rem] sm:grid-cols-2">
+            <div className="mt-6 grid gap-3 border-t border-fg/[0.06] pt-5 text-[0.7rem] sm:grid-cols-2">
               <div className="flex items-start gap-2.5">
-                <Info className="mt-0.5 h-3.5 w-3.5 shrink-0 text-white/25" />
+                <Info className="mt-0.5 h-3.5 w-3.5 shrink-0 text-fg/55" />
                 <div>
-                  <p className="font-semibold text-white/65">Media identifier</p>
-                  <p className="mt-0.5 break-all font-medium text-white/30">{title.id}</p>
+                  <p className="font-semibold text-fg/65">Media identifier</p>
+                  <p className="mt-0.5 break-all font-medium text-fg/55">{title.id}</p>
                 </div>
               </div>
               <div className="flex items-start gap-2.5">
-                <Radio className="mt-0.5 h-3.5 w-3.5 shrink-0 text-white/25" />
+                <Radio className="mt-0.5 h-3.5 w-3.5 shrink-0 text-fg/55" />
                 <div>
-                  <p className="font-semibold text-white/65">Streaming protocol</p>
-                  <p className="mt-0.5 font-medium text-white/30">HTTP range request proxy</p>
+                  <p className="font-semibold text-fg/65">Streaming protocol</p>
+                  <p className="mt-0.5 font-medium text-fg/55">HTTP range request proxy</p>
                 </div>
               </div>
               {title.tmdbUrl ? (
                 <div className="flex items-start gap-2.5">
-                  <Film className="mt-0.5 h-3.5 w-3.5 shrink-0 text-white/25" />
+                  <Film className="mt-0.5 h-3.5 w-3.5 shrink-0 text-fg/55" />
                   <div>
-                    <p className="font-semibold text-white/65">Metadata source</p>
+                    <p className="font-semibold text-fg/65">Metadata source</p>
                     <a
                       href={title.tmdbUrl}
                       target="_blank"
@@ -824,9 +820,9 @@ export default function DetailsView({ titleId }: DetailsViewProps) {
               ) : null}
               {title.trailerUrl ? (
                 <div className="flex items-start gap-2.5">
-                  <Play className="mt-0.5 h-3.5 w-3.5 shrink-0 text-white/25" />
+                  <Play className="mt-0.5 h-3.5 w-3.5 shrink-0 text-fg/55" />
                   <div>
-                    <p className="font-semibold text-white/65">Trailer</p>
+                    <p className="font-semibold text-fg/65">Trailer</p>
                     <a
                       href={title.trailerUrl}
                       target="_blank"
@@ -849,9 +845,9 @@ export default function DetailsView({ titleId }: DetailsViewProps) {
                 {isSeries ? currentEpisode?.extension?.toUpperCase() || 'SERIES' : title.extension.toUpperCase() || 'FILE'}
               </span>
             </div>
-            <div className="mt-4 rounded-xl border border-white/[0.055] bg-black/25 p-3.5">
-              <p className="text-[0.55rem] font-bold uppercase tracking-[0.18em] text-white/25">Source path</p>
-              <p className="mt-2 break-all font-mono text-[0.68rem] leading-relaxed text-white/55">
+            <div className="mt-4 rounded-xl border border-fg/[0.055] bg-black/25 p-3.5">
+              <p className="text-[0.55rem] font-bold uppercase tracking-[0.18em] text-fg/55">Source path</p>
+              <p className="mt-2 break-all font-mono text-[0.68rem] leading-relaxed text-fg/55">
                 {directPath || title.folderPath || '—'}
               </p>
             </div>
@@ -895,23 +891,23 @@ export default function DetailsView({ titleId }: DetailsViewProps) {
               )}
             </div>
 
-            <div className="mt-5 rounded-xl border border-white/[0.055] bg-white/[0.02] p-3">
-              <p className="flex items-center gap-1.5 text-[0.6rem] font-bold uppercase tracking-[0.14em] text-white/30">
+            <div className="mt-5 rounded-xl border border-fg/[0.055] bg-fg/[0.02] p-3">
+              <p className="flex items-center gap-1.5 text-[0.6rem] font-bold uppercase tracking-[0.14em] text-fg/55">
                 <ListVideo className="h-3 w-3" />
                 VLC M3U link
               </p>
-              <div className="mt-2.5 grid grid-cols-2 gap-1 rounded-lg border border-white/[0.06] bg-black/25 p-1 text-[0.62rem] font-semibold">
+              <div className="mt-2.5 grid grid-cols-2 gap-1 rounded-lg border border-fg/[0.06] bg-black/25 p-1 text-[0.62rem] font-semibold">
                 <button
                   type="button"
                   onClick={() => chooseVlcDirect(false)}
-                  className={cn('rounded-md px-2 py-1.5 transition-colors', !vlcDirect ? 'bg-white/10 text-white' : 'text-white/35 hover:text-white/60')}
+                  className={cn('rounded-md px-2 py-1.5 transition-colors', !vlcDirect ? 'bg-fg/10 text-fg' : 'text-fg/55 hover:text-fg/60')}
                 >
                   Through LocalStream
                 </button>
                 <button
                   type="button"
                   onClick={() => chooseVlcDirect(true)}
-                  className={cn('rounded-md px-2 py-1.5 transition-colors', vlcDirect ? 'bg-white/10 text-white' : 'text-white/35 hover:text-white/60')}
+                  className={cn('rounded-md px-2 py-1.5 transition-colors', vlcDirect ? 'bg-fg/10 text-fg' : 'text-fg/55 hover:text-fg/60')}
                 >
                   Direct from server
                 </button>
@@ -951,7 +947,7 @@ export default function DetailsView({ titleId }: DetailsViewProps) {
                   </div>
                 ) : null}
               </div>
-              <p className="mt-2.5 text-[0.62rem] leading-relaxed text-white/30">
+              <p className="mt-2.5 text-[0.62rem] leading-relaxed text-fg/55">
                 In VLC: Media → Open Network Stream (Ctrl+N), paste the link, press Play.{' '}
                 {vlcDirect
                   ? 'Direct links need VLC to reach the media server itself.'
@@ -959,12 +955,12 @@ export default function DetailsView({ titleId }: DetailsViewProps) {
               </p>
             </div>
 
-            <div className="mt-3 rounded-xl border border-white/[0.055] bg-white/[0.02] p-3">
-              <p className="flex items-center gap-1.5 text-[0.6rem] font-bold uppercase tracking-[0.14em] text-white/30">
+            <div className="mt-3 rounded-xl border border-fg/[0.055] bg-fg/[0.02] p-3">
+              <p className="flex items-center gap-1.5 text-[0.6rem] font-bold uppercase tracking-[0.14em] text-fg/55">
                 <MonitorPlay className="h-3 w-3" />
                 Better in VLC?
               </p>
-              <p className="mt-2 text-[0.66rem] leading-relaxed text-white/35">
+              <p className="mt-2 text-[0.66rem] leading-relaxed text-fg/55">
                 Browsers cannot decode every MKV, HEVC or AC3 track. Open the playlist in VLC, or copy the stream link
                 into any player on your network. No download is required — VLC seeks directly from the server.
               </p>
@@ -972,27 +968,27 @@ export default function DetailsView({ titleId }: DetailsViewProps) {
 
             <div className="mt-auto pt-5">
               <div className="surface-rule flex items-center justify-between py-2.5 text-[0.68rem]">
-                <span className="text-white/30">Collection</span>
-                <span className="max-w-[10rem] truncate font-semibold text-white/60">{title.category ?? (isSeries ? 'TV Series' : 'Movies')}</span>
+                <span className="text-fg/55">Collection</span>
+                <span className="max-w-[10rem] truncate font-semibold text-fg/60">{title.category ?? (isSeries ? 'TV Series' : 'Movies')}</span>
               </div>
               {isSeries ? (
                 <div className="surface-rule flex items-center justify-between py-2.5 text-[0.68rem]">
-                  <span className="text-white/30">Episodes</span>
-                  <span className="font-semibold tabular-nums text-white/60">{title.episodes.length}</span>
+                  <span className="text-fg/55">Episodes</span>
+                  <span className="font-semibold tabular-nums text-fg/60">{title.episodes.length}</span>
                 </div>
               ) : null}
               {title.runtime ? (
                 <div className="surface-rule flex items-center justify-between py-2.5 text-[0.68rem]">
-                  <span className="text-white/30">Runtime</span>
-                  <span className="font-semibold text-white/60">{formatRuntime(title.runtime)}</span>
+                  <span className="text-fg/55">Runtime</span>
+                  <span className="font-semibold text-fg/60">{formatRuntime(title.runtime)}</span>
                 </div>
               ) : null}
               <div className="surface-rule flex items-center justify-between py-2.5 text-[0.68rem]">
-                <span className="text-white/30">Size</span>
-                <span className="font-semibold tabular-nums text-white/60">{formatBytes(title.totalSize)}</span>
+                <span className="text-fg/55">Size</span>
+                <span className="font-semibold tabular-nums text-fg/60">{formatBytes(title.totalSize)}</span>
               </div>
               <div className="surface-rule flex items-center justify-between py-2.5 text-[0.68rem]">
-                <span className="text-white/30">Availability</span>
+                <span className="text-fg/55">Availability</span>
                 {offline ? (
                   <span className="inline-flex items-center gap-1.5 font-semibold text-amber-300/90">
                     <span className="h-1 w-1 rounded-full bg-amber-400" />
@@ -1030,7 +1026,7 @@ export default function DetailsView({ titleId }: DetailsViewProps) {
         {title.subtitles.length > 0 || title.episodes.some((episode) => episode.subtitles.length > 0) ? (
           <section className="panel p-5 sm:p-6">
             <p className="eyebrow">Subtitles</p>
-            <h2 className="mt-2 text-lg font-bold tracking-tight text-white">Available subtitle tracks</h2>
+            <h2 className="mt-2 text-lg font-bold tracking-tight text-fg">Available subtitle tracks</h2>
             <div className="mt-3 flex flex-wrap gap-1.5">
               {title.subtitles.map((track) => (
                 <a

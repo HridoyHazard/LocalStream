@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import type { MediaKind } from '@/lib/media/types';
-import { getPosterPalette, getPosterSerial, getPosterVariant, paletteStyle } from '@/lib/design/palette';
+import { getPosterPalette, getPosterSerial, paletteStyle } from '@/lib/design/palette';
 import { pad } from '@/lib/media-links';
 import { cn } from '@/lib/utils';
 
@@ -35,21 +35,11 @@ export default function Poster({
 }: PosterProps) {
   const [failed, setFailed] = useState(false);
   const palette = getPosterPalette(`${title}-${year ?? ''}`);
-  const variant = getPosterVariant(`${title}-${kind}-${episodeLabel ?? ''}`);
   const serial = getPosterSerial(title);
-  const initial = (title.trim().match(/[a-z0-9]/i)?.[0] ?? 'L').toUpperCase();
   const showImage = Boolean(posterUrl) && !failed;
 
   return (
-    <div
-      className={cn(
-        'poster-art h-full w-full',
-        variant === 1 && 'poster-variant-1',
-        variant === 2 && 'poster-variant-2',
-        className,
-      )}
-      style={paletteStyle(palette)}
-    >
+    <div className={cn('poster-art h-full w-full', className)} style={paletteStyle(palette)}>
       {showImage ? (
         <>
           <img
@@ -65,18 +55,10 @@ export default function Poster({
         </>
       ) : (
         <>
-          <div className="poster-orb" />
-          <div className="poster-ring" />
-          <div className="poster-glyph">{initial}</div>
-          <div className="poster-slash" />
-          <div className="poster-grid" />
-          <div className="poster-noise" />
-          <div className="poster-shade" />
-
           <div className="poster-content">
             <div className="poster-topline">
               <span className="inline-flex items-center gap-1.5">
-                <span className="inline-block h-1 w-1 rounded-full bg-white/70" />
+                <span className="inline-block h-1 w-1 rounded-full bg-fg/70" />
                 LS / {serial}
               </span>
               <span className="uppercase tracking-[0.16em]">{extension || 'LOCAL'}</span>
@@ -91,13 +73,7 @@ export default function Poster({
               </p>
             </div>
           </div>
-
-          <div className="poster-sheen" />
         </>
-      )}
-
-      {showImage && (
-        <div className="poster-sheen" aria-hidden="true" />
       )}
     </div>
   );

@@ -63,11 +63,11 @@ export default function ContinueWatchingRail({ items, onRemove, onClear }: Conti
     <section className="space-y-1">
       <div className="flex items-center justify-between gap-3 pb-1.5">
         <div className="flex min-w-0 items-center gap-2">
-          <span className="h-4 w-1 shrink-0 rounded-sm bg-[#e50914]" />
-          <h2 className="truncate text-base font-bold tracking-tight text-white sm:text-lg">
+          <span className="h-4 w-1 shrink-0 rounded-sm bg-accent" />
+          <h2 className="truncate text-base font-bold tracking-tight text-fg sm:text-lg">
             Continue watching
           </h2>
-          <span className="hidden rounded-full bg-white/10 px-1.5 py-0.5 text-[10px] font-semibold text-neutral-300 sm:inline">
+          <span className="hidden rounded-sm bg-fg/10 px-1.5 py-0.5 text-[10px] font-semibold text-fg/85 sm:inline">
             {items.length}
           </span>
         </div>
@@ -76,20 +76,20 @@ export default function ContinueWatchingRail({ items, onRemove, onClear }: Conti
           <button
             type="button"
             onClick={onClear}
-            className="inline-flex items-center gap-1.5 rounded-lg px-2 py-1 text-xs font-medium text-neutral-400 transition hover:bg-white/5 hover:text-red-400"
+            className="inline-flex min-h-9 items-center gap-1.5 rounded px-2.5 py-1 text-xs font-medium text-muted transition hover:bg-fg/5 hover:text-fg"
             title="Clear all watch progress"
           >
             <Trash2 className="h-3.5 w-3.5" />
             <span className="hidden sm:inline">Clear</span>
           </button>
 
-          <div className="hidden items-center gap-1 border-l border-white/10 pl-2 sm:flex">
+          <div className="hidden items-center gap-1 border-l border-fg/10 pl-2 sm:flex">
             <button
               type="button"
               onClick={() => scroll(-1)}
               disabled={!canScrollLeft}
               aria-label="Scroll continue watching left"
-              className="rounded-lg border border-white/5 bg-white/5 p-1.5 text-neutral-300 transition hover:bg-white/15 hover:text-white active:scale-95 disabled:cursor-default disabled:opacity-30"
+              className="flex h-9 w-9 items-center justify-center rounded border border-fg/5 bg-fg/5 text-fg/85 transition hover:bg-fg/15 hover:text-fg disabled:cursor-default disabled:opacity-30"
             >
               <ArrowLeft className="h-3.5 w-3.5" />
             </button>
@@ -98,7 +98,7 @@ export default function ContinueWatchingRail({ items, onRemove, onClear }: Conti
               onClick={() => scroll(1)}
               disabled={!canScrollRight}
               aria-label="Scroll continue watching right"
-              className="rounded-lg border border-white/5 bg-white/5 p-1.5 text-neutral-300 transition hover:bg-white/15 hover:text-white active:scale-95 disabled:cursor-default disabled:opacity-30"
+              className="flex h-9 w-9 items-center justify-center rounded border border-fg/5 bg-fg/5 text-fg/85 transition hover:bg-fg/15 hover:text-fg disabled:cursor-default disabled:opacity-30"
             >
               <ArrowRight className="h-3.5 w-3.5" />
             </button>
@@ -123,9 +123,9 @@ export default function ContinueWatchingRail({ items, onRemove, onClear }: Conti
             return (
               <article
                 key={record.titleId}
-                className="group relative flex w-[220px] shrink-0 snap-start flex-col overflow-hidden rounded-xl border border-white/10 bg-[#141416] shadow-lg transition-all hover:border-[#e50914]/60 sm:w-[260px]"
+                className="group relative flex w-[220px] shrink-0 snap-start flex-col overflow-hidden rounded-xl border border-fg/10 bg-surface transition-colors hover:border-fg/25 sm:w-[260px]"
               >
-                <div className="relative aspect-video w-full overflow-hidden bg-[#18181b]">
+                <div className="relative aspect-video w-full overflow-hidden bg-surface-2">
                   <Link href={resumeHref} className="absolute inset-0 z-0 block" aria-label={`Resume ${record.title}`}>
                     {artwork ? (
                       <img
@@ -135,7 +135,7 @@ export default function ContinueWatchingRail({ items, onRemove, onClear }: Conti
                         className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
                       />
                     ) : (
-                      <span className="flex h-full w-full items-center justify-center bg-neutral-900 text-neutral-500">
+                      <span className="flex h-full w-full items-center justify-center bg-surface text-muted">
                         {record.kind === 'series' ? <Tv className="h-8 w-8" /> : <Film className="h-8 w-8" />}
                       </span>
                     )}
@@ -147,24 +147,24 @@ export default function ContinueWatchingRail({ items, onRemove, onClear }: Conti
                     onClick={() => onRemove(record.titleId)}
                     title="Remove from continue watching"
                     aria-label={`Remove ${record.title} from continue watching`}
-                    className="absolute right-2 top-2 z-20 rounded-full bg-black/60 p-1 text-white/80 backdrop-blur-sm transition hover:bg-red-600 hover:text-white"
+                    className="absolute right-2 top-2 z-20 flex h-9 w-9 items-center justify-center rounded-sm bg-black/60 text-fg/80 transition hover:bg-accent hover:text-fg"
                   >
                     <X className="h-3.5 w-3.5" />
                   </button>
 
                   <div className="pointer-events-none absolute left-2 top-2 z-10 flex items-center gap-1.5">
                     {code ? (
-                      <span className="rounded bg-[#e50914] px-2 py-0.5 text-[10px] font-black text-white shadow">
+                      <span className="rounded bg-accent px-2 py-0.5 text-[10px] font-black text-fg">
                         {code}
                       </span>
                     ) : (
-                      <span className="rounded border border-white/10 bg-black/70 px-2 py-0.5 text-[10px] font-bold text-white">
+                      <span className="rounded border border-fg/10 bg-black/70 px-2 py-0.5 text-[10px] font-bold text-fg">
                         Movie
                       </span>
                     )}
                   </div>
 
-                  <span className="pointer-events-none absolute bottom-2 left-2 z-10 flex items-center gap-1 text-[10px] font-medium text-neutral-300">
+                  <span className="pointer-events-none absolute bottom-2 left-2 z-10 flex items-center gap-1 text-[10px] font-medium text-fg/85">
                     <Clock3 className="h-3 w-3" />
                     {relativeTime(record.updatedAt)}
                   </span>
@@ -180,16 +180,16 @@ export default function ContinueWatchingRail({ items, onRemove, onClear }: Conti
                   <div className="min-w-0">
                     <Link
                       href={resumeHref}
-                      className="block truncate text-xs font-bold text-white transition group-hover:text-[#e50914] sm:text-sm"
+                      className="block truncate text-xs font-bold text-fg transition group-hover:text-accent sm:text-sm"
                       title={record.title}
                     >
                       {record.title}
                     </Link>
-                    <p className="mt-0.5 flex items-center gap-1.5 truncate text-[11px] text-neutral-400">
+                    <p className="mt-0.5 flex items-center gap-1.5 truncate text-[11px] text-muted">
                       <span className="truncate">{progressLabel(record)}</span>
                       {percent > 0 ? (
                         <>
-                          <span className="text-white/15">·</span>
+                          <span className="text-fg/15">·</span>
                           <span className="shrink-0 tabular-nums">{percent}%</span>
                         </>
                       ) : null}
@@ -199,14 +199,14 @@ export default function ContinueWatchingRail({ items, onRemove, onClear }: Conti
                   <div className="flex items-center gap-2 pt-1">
                     <Link
                       href={resumeHref}
-                      className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg bg-[#e50914] px-3 py-1.5 text-xs font-bold text-white shadow-md transition hover:bg-red-700 active:scale-95"
+                      className="inline-flex min-h-10 flex-1 items-center justify-center gap-1.5 rounded bg-accent px-3 py-2 text-xs font-bold text-fg transition hover:brightness-110 active:scale-95"
                     >
-                      <Play className="h-3.5 w-3.5 fill-white" />
+                      <Play className="h-3.5 w-3.5 fill-fg" />
                       Resume
                     </Link>
                     <Link
                       href={detailsHref(record.titleId)}
-                      className="inline-flex items-center gap-1 rounded-lg border border-white/10 bg-white/5 px-2.5 py-1.5 text-xs font-semibold text-neutral-300 transition hover:bg-white/10 hover:text-white active:scale-95"
+                      className="inline-flex min-h-10 items-center gap-1 rounded border border-fg/10 bg-fg/5 px-2.5 py-2 text-xs font-semibold text-fg/85 transition hover:bg-fg/10 hover:text-fg active:scale-95"
                     >
                       <Info className="h-3 w-3" />
                       Details
@@ -219,10 +219,10 @@ export default function ContinueWatchingRail({ items, onRemove, onClear }: Conti
         </div>
 
         {canScrollLeft ? (
-          <div className="pointer-events-none absolute inset-y-0 left-0 w-8 bg-gradient-to-r from-[#0d0d0e]/85 to-transparent" />
+          <div className="pointer-events-none absolute inset-y-0 left-0 w-8 bg-gradient-to-r from-bg/85 to-transparent" />
         ) : null}
         {canScrollRight ? (
-          <div className="pointer-events-none absolute inset-y-0 right-0 w-8 bg-gradient-to-l from-[#0d0d0e]/85 to-transparent" />
+          <div className="pointer-events-none absolute inset-y-0 right-0 w-8 bg-gradient-to-l from-bg/85 to-transparent" />
         ) : null}
       </div>
     </section>

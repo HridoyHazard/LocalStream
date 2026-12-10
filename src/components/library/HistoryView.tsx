@@ -135,7 +135,7 @@ export default function HistoryView() {
                     clearProgress();
                     setConfirmClear(false);
                   }}
-                  className="inline-flex h-8 items-center gap-1.5 rounded-full border border-accent/30 bg-accent/10 px-3 text-[0.64rem] font-semibold text-accent-200 transition-colors hover:bg-accent/20"
+                  className="inline-flex h-8 items-center gap-1.5 rounded-sm border border-accent/30 bg-accent/10 px-3 text-[0.64rem] font-semibold text-accent-200 transition-colors hover:bg-accent/20"
                 >
                   <TriangleAlert className="h-3 w-3" />
                   Clear everything
@@ -143,7 +143,7 @@ export default function HistoryView() {
                 <button
                   type="button"
                   onClick={() => setConfirmClear(false)}
-                  className="text-[0.62rem] font-semibold text-white/30 transition-colors hover:text-white/70"
+                  className="text-[0.62rem] font-semibold text-fg/55 transition-colors hover:text-fg/70"
                 >
                   Cancel
                 </button>
@@ -152,7 +152,7 @@ export default function HistoryView() {
               <button
                 type="button"
                 onClick={() => setConfirmClear(true)}
-                className="inline-flex h-8 items-center gap-1.5 rounded-full border border-white/[0.08] bg-white/[0.03] px-3 text-[0.64rem] font-semibold text-white/35 transition-colors hover:border-white/20 hover:text-white"
+                className="inline-flex h-8 items-center gap-1.5 rounded-sm border border-fg/[0.08] bg-fg/[0.03] px-3 text-[0.64rem] font-semibold text-fg/55 transition-colors hover:border-fg/20 hover:text-fg"
               >
                 <Trash2 className="h-3 w-3" />
                 Clear history
@@ -218,7 +218,7 @@ export default function HistoryView() {
                           }
                           episodeLabel={episode}
                         />
-                        <p className="mt-1.5 px-0.5 text-[0.6rem] font-medium tabular-nums text-white/25">
+                        <p className="mt-1.5 px-0.5 text-[0.6rem] font-medium tabular-nums text-fg/55">
                           {percentText(ratio)} · {timeAgo(record.updatedAt)}
                         </p>
                       </div>
@@ -239,10 +239,10 @@ export default function HistoryView() {
               <div className="space-y-7">
                 {groups.map(([key, list]) => (
                   <div key={key}>
-                    <p className="mb-2.5 px-1 text-[0.58rem] font-bold uppercase tracking-[0.18em] text-white/25">
+                    <p className="mb-2.5 px-1 text-[0.58rem] font-bold uppercase tracking-[0.18em] text-fg/55">
                       {dayLabel(list[0].updatedAt)}
                     </p>
-                    <div className="panel divide-y divide-white/[0.055] overflow-hidden">
+                    <div className="panel divide-y divide-fg/[0.055] overflow-hidden">
                       {list.map((record) => {
                         const ratio = getProgressRatio(record);
                         const percent = Math.round(ratio * 100);
@@ -250,11 +250,11 @@ export default function HistoryView() {
                         return (
                           <div
                             key={record.titleId}
-                            className="group flex items-center gap-3 p-3 transition-colors hover:bg-white/[0.025] sm:gap-4 sm:p-3.5"
+                            className="group flex items-center gap-3 p-3 transition-colors hover:bg-fg/[0.025] sm:gap-4 sm:p-3.5"
                           >
                             <Link
                               href={detailsHref(record.titleId)}
-                              className="relative block h-[4.6rem] w-12 shrink-0 overflow-hidden rounded-lg border border-white/10 sm:h-[5rem] sm:w-[3.3rem]"
+                              className="relative block h-[4.6rem] w-12 shrink-0 overflow-hidden rounded-lg border border-fg/10 sm:h-[5rem] sm:w-[3.3rem]"
                             >
                               <Poster
                                 title={record.title}
@@ -270,7 +270,7 @@ export default function HistoryView() {
                               <div className="flex flex-wrap items-center gap-2">
                                 <Link
                                   href={detailsHref(record.titleId)}
-                                  className="truncate text-[0.84rem] font-semibold text-white/85 transition-colors hover:text-white"
+                                  className="truncate text-[0.84rem] font-semibold text-fg/85 transition-colors hover:text-fg"
                                 >
                                   {record.title}
                                 </Link>
@@ -280,25 +280,25 @@ export default function HistoryView() {
                                   </span>
                                 ) : null}
                                 {episode ? (
-                                  <span className="rounded border border-white/[0.08] bg-white/[0.035] px-1.5 py-0.5 text-[0.5rem] font-bold uppercase tracking-[0.1em] text-white/35">
+                                  <span className="rounded border border-fg/[0.08] bg-fg/[0.035] px-1.5 py-0.5 text-[0.5rem] font-bold uppercase tracking-[0.1em] text-fg/55">
                                     {episode}
                                   </span>
                                 ) : null}
                               </div>
-                              <p className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[0.62rem] text-white/30">
+                              <p className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[0.62rem] text-fg/55">
                                 <span className="uppercase">{record.extension}</span>
-                                <span className="h-1 w-1 rounded-full bg-white/15" />
+                                <span className="h-1 w-1 rounded-full bg-fg/15" />
                                 <span className="tabular-nums">
                                   {formatTime(record.currentTime)}
                                   {record.duration ? ` / ${formatTime(record.duration)}` : ''}
                                 </span>
                                 {record.duration ? (
                                   <>
-                                    <span className="h-1 w-1 rounded-full bg-white/15" />
+                                    <span className="h-1 w-1 rounded-full bg-fg/15" />
                                     <span>{percentText(ratio)}</span>
                                   </>
                                 ) : null}
-                                <span className="h-1 w-1 rounded-full bg-white/15" />
+                                <span className="h-1 w-1 rounded-full bg-fg/15" />
                                 <span>{timeAgo(record.updatedAt)}</span>
                               </p>
                               {record.duration ? (
@@ -311,7 +311,7 @@ export default function HistoryView() {
                             <div className="flex shrink-0 items-center gap-1">
                               <Link
                                 href={watchHref(record.titleId, { episode: record.episodeId })}
-                                className="flex h-9 items-center gap-1.5 rounded-full border border-white/[0.09] bg-white/[0.045] px-3 text-[0.62rem] font-semibold text-white/55 transition-colors hover:bg-white hover:text-black"
+                                className="flex h-9 items-center gap-1.5 rounded-sm border border-fg/[0.09] bg-fg/[0.045] px-3 text-[0.62rem] font-semibold text-fg/55 transition-colors hover:bg-fg hover:text-bg"
                               >
                                 <Play className="h-3 w-3 fill-current" />
                                 <span className="hidden sm:inline">{record.completed ? 'Watch again' : 'Resume'}</span>
@@ -319,7 +319,7 @@ export default function HistoryView() {
                               <button
                                 type="button"
                                 onClick={() => removeProgress(record.titleId)}
-                                className="flex h-8 w-8 items-center justify-center rounded-full text-white/20 transition-colors hover:bg-white/[0.07] hover:text-white/70"
+                                className="flex h-8 w-8 items-center justify-center rounded-sm text-fg/55 transition-colors hover:bg-fg/[0.07] hover:text-fg/70"
                                 aria-label={`Remove ${record.title} from history`}
                                 title="Remove from history"
                               >

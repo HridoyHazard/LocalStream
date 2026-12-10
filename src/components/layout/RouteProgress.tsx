@@ -52,7 +52,7 @@ export default function RouteProgress() {
   if (!active) return null;
   return (
     <div className="pointer-events-none fixed inset-x-0 top-0 z-[120] h-[3px]" role="progressbar" aria-label="Loading page">
-      <div className="route-progress-bar h-full w-full bg-accent shadow-[0_0_10px_rgba(229,9,20,0.7)]" />
+      <div className="route-progress-bar h-full w-full bg-accent " />
     </div>
   );
 }
