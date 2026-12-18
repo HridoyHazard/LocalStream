@@ -16,6 +16,8 @@ _to_delete/
 .env
 .env.*
 !.env.example
+!.env.secret
+!.env.local.secret
 
 # Logs
 *.log
@@ -49,3 +51,5 @@ data/*.db-shm
 data/*.db-wal
 data/.scan.lock
 data/probe.json
+.env.local
+.env-secret-recovery.json
